@@ -1,0 +1,21 @@
+# Servidor de mapa/oceano (WebSocket PHP + Ratchet, porta 9000)
+FROM php:8.3-cli
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+      libzip-dev libxml2-dev libcurl4-openssl-dev libonig-dev libicu-dev unzip git \
+ && docker-php-ext-configure gd --with-freetype --with-jpeg \
+ && docker-php-ext-install -j"$(nproc)" mysqli gd mbstring curl xml zip intl sockets \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+COPY public/ /var/www/html/public/
+COPY servers/ /var/www/html/servers/
+COPY scripts/ /var/www/html/scripts/
+RUN cd servers/map && composer install --no-dev --no-interaction --prefer-dist
+
+EXPOSE 9000
+# O argumento "localhost" faz o codigo usar a config de desenvolvimento.
+CMD ["php", "servers/map/server.php", "localhost"]

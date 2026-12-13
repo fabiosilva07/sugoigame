@@ -1,0 +1,11 @@
+# Servidor de chat (Node + socket.io 2, porta 8080)
+# socket.io 2 e antigo: node:18 e uma LTS compativel e testada com ele.
+FROM node:18-bookworm-slim
+
+WORKDIR /app
+COPY servers/chat/package.json servers/chat/package-lock.json ./
+RUN npm ci --omit=dev || npm install --omit=dev
+COPY servers/chat/ ./
+
+EXPOSE 8080
+CMD ["node", "index.js"]

@@ -1,0 +1,11 @@
+.git
+*.zip
+*.tar.gz
+database-seed
+docker
+README.md
+subir-docker.sh
+.env
+app/public/Logs/*
+app/servers/map/vendor
+app/servers/chat/node_modules
