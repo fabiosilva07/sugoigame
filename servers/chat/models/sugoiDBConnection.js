@@ -8,10 +8,10 @@ var SugoiDB = function () {
 
     var connection = mysql.createPool({
         connectionLimit: 2,
-        host: "localhost",
-        user: "root",
-        password: "",
-        database: "sugoi_v2",
+        host: process.env.DB_HOST || "db",
+        user: process.env.DB_USER || "sugoi_local",
+        password: process.env.DB_PASS || "sugoi_local_dev",
+        database: process.env.DB_NAME || "sugoi_v2",
     });
 
     // var connection = mysql.createConnection({

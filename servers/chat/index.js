@@ -28,7 +28,7 @@ var limiteDeMensagensSucessivasMax = 7;
 
 var server = http.createServer(
     ecstatic({root: path.resolve(__dirname, '../client')})
-).listen(port, function (err) {
+).listen(port, '0.0.0.0', function (err) {
     if (err) {
         console.log(err);
     }
