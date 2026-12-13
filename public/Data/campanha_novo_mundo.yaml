@@ -1,0 +1,665 @@
+1:
+  titulo: "Capitulo 1: Ilha dos Homens-Peixe"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>O revestimento esta pronto, %capitao_nome%. A Ilha dos Homens-Peixe fica 10 mil metros abaixo de Sabaody, e Hody Jones tomou a praca Gyoncorde.</p>"
+      botao: "Descemos agora."
+      aceitar: true
+  objetivo: "Converse sobre Ilha dos Homens-Peixe"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 2
+2:
+  titulo: "Rumo a Ilha dos Homens-Peixe"
+  progresso: { tipo: ilha, ilha: 49 }
+  objetivo: "Chegue em Ilha dos Homens-Peixe"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 3
+3:
+  titulo: "Problemas em Ilha dos Homens-Peixe"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Vander Decken IX persegue a princesa Shirahoshi e guarda o caminho. Derrote-o.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Ilha dos Homens-Peixe"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 4
+4:
+  titulo: "Confronto em Ilha dos Homens-Peixe"
+  atacar_rdm_id: 135
+  progresso: { tipo: rdm, rdm_id: 135, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Vander Decken IX persegue a princesa Shirahoshi e guarda o caminho. Derrote-o.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Ilha dos Homens-Peixe"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 5
+5:
+  titulo: "Incursao em Ilha dos Homens-Peixe"
+  progresso: { tipo: incursao, ilha: 49, adversario: 3 }
+  objetivo: "Complete a incursao de Ilha dos Homens-Peixe"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 6
+6:
+  titulo: "Ilha dos Homens-Peixe libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Hody caiu e a ilha respira de novo. O Novo Mundo comeca de verdade agora: Dressrosa e o proximo destino.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Ilha dos Homens-Peixe"
+  recompensas:
+    - tipo: xp
+      quant: 2500
+    - tipo: berries
+      quant: 200000
+  next: 7
+7:
+  titulo: "Capitulo 2: Dressrosa"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Dressrosa, %capitao_nome%: o reino dos brinquedos de Doflamingo. Por baixo do paraiso, uma fabrica de SMILEs e um povo transformado em brinquedo.</p>"
+      botao: "Vamos expor esse reino."
+      aceitar: true
+  objetivo: "Converse sobre Dressrosa"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 8
+8:
+  titulo: "Rumo a Dressrosa"
+  progresso: { tipo: ilha, ilha: 50 }
+  objetivo: "Chegue em Dressrosa"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 9
+9:
+  titulo: "Problemas em Dressrosa"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Pica, o executivo de pedra, guarda o palacio. Derrube a montanha.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Dressrosa"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 10
+10:
+  titulo: "Confronto em Dressrosa"
+  atacar_rdm_id: 136
+  progresso: { tipo: rdm, rdm_id: 136, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Pica, o executivo de pedra, guarda o palacio. Derrube a montanha.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Dressrosa"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 11
+11:
+  titulo: "Incursao em Dressrosa"
+  progresso: { tipo: incursao, ilha: 50, adversario: 3 }
+  objetivo: "Complete a incursao de Dressrosa"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 12
+12:
+  titulo: "Dressrosa libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Doflamingo caiu e a Gaiola se desfez. Zou, nas costas do elefante Zunesha, nos espera.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Dressrosa"
+  recompensas:
+    - tipo: xp
+      quant: 2600
+    - tipo: berries
+      quant: 200000
+  next: 13
+13:
+  titulo: "Capitulo 3: Zou"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Zou nao para de andar, %capitao_nome%. Os Minks foram atacados por Jack e ainda assim guardam um Road Poneglyph.</p>"
+      botao: "Subimos nas costas de Zunesha."
+      aceitar: true
+  objetivo: "Converse sobre Zou"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 14
+14:
+  titulo: "Rumo a Zou"
+  progresso: { tipo: ilha, ilha: 51 }
+  objetivo: "Chegue em Zou"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 15
+15:
+  titulo: "Problemas em Zou"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Um guardiao Mink testa quem entra na floresta da baleia. Mostre respeito e forca.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Zou"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 16
+16:
+  titulo: "Confronto em Zou"
+  atacar_rdm_id: 137
+  progresso: { tipo: rdm, rdm_id: 137, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Um guardiao Mink testa quem entra na floresta da baleia. Mostre respeito e forca.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Zou"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 17
+17:
+  titulo: "Incursao em Zou"
+  progresso: { tipo: incursao, ilha: 51, adversario: 3 }
+  objetivo: "Complete a incursao de Zou"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 18
+18:
+  titulo: "Zou libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>A alianca com os Minks esta selada. Whole Cake, o territorio da Big Mom, e o proximo passo.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Zou"
+  recompensas:
+    - tipo: xp
+      quant: 2700
+    - tipo: berries
+      quant: 200000
+  next: 19
+19:
+  titulo: "Capitulo 4: Whole Cake Island"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Totto Land, %capitao_nome%. A Big Mom nao perdoa quem entra sem convite, e Katakuri nunca perdeu uma luta.</p>"
+      botao: "Entramos mesmo assim."
+      aceitar: true
+  objetivo: "Converse sobre Whole Cake Island"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 20
+20:
+  titulo: "Rumo a Whole Cake Island"
+  progresso: { tipo: ilha, ilha: 52 }
+  objetivo: "Chegue em Whole Cake Island"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 21
+21:
+  titulo: "Problemas em Whole Cake Island"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Charlotte Cracker e seu exercito de biscoitos guardam a floresta da seducao.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Whole Cake Island"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 22
+22:
+  titulo: "Confronto em Whole Cake Island"
+  atacar_rdm_id: 138
+  progresso: { tipo: rdm, rdm_id: 138, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Charlotte Cracker e seu exercito de biscoitos guardam a floresta da seducao.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Whole Cake Island"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 23
+23:
+  titulo: "Incursao em Whole Cake Island"
+  progresso: { tipo: incursao, ilha: 52, adversario: 3 }
+  objetivo: "Complete a incursao de Whole Cake Island"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 24
+24:
+  titulo: "Whole Cake Island libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Sobrevivemos a festa do cha. Wano, o pais fechado de Kaido, e onde a guerra de verdade comeca.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Whole Cake Island"
+  recompensas:
+    - tipo: xp
+      quant: 2800
+    - tipo: berries
+      quant: 200000
+  next: 25
+25:
+  titulo: "Capitulo 5: Wano"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Wano, %capitao_nome%: samurais, Orochi e Kaido, a Criatura Mais Forte do mundo. A alianca ataca Onigashima na noite do festival de fogo.</p>"
+      botao: "Pela liberdade de Wano."
+      aceitar: true
+  objetivo: "Converse sobre Wano"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 26
+26:
+  titulo: "Rumo a Wano"
+  progresso: { tipo: ilha, ilha: 53 }
+  objetivo: "Chegue em Wano"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 27
+27:
+  titulo: "Problemas em Wano"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>King, a Conflagracao, e a calamidade que guarda o ceu de Onigashima.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Wano"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 28
+28:
+  titulo: "Confronto em Wano"
+  atacar_rdm_id: 139
+  progresso: { tipo: rdm, rdm_id: 139, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>King, a Conflagracao, e a calamidade que guarda o ceu de Onigashima.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Wano"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 29
+29:
+  titulo: "Incursao em Wano"
+  progresso: { tipo: incursao, ilha: 53, adversario: 3 }
+  objetivo: "Complete a incursao de Wano"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 30
+30:
+  titulo: "Wano libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Kaido caiu e Wano abriu suas fronteiras. Egghead, a ilha do futuro de Vegapunk, nos chama.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Wano"
+  recompensas:
+    - tipo: xp
+      quant: 2900
+    - tipo: berries
+      quant: 200000
+  next: 31
+31:
+  titulo: "Capitulo 6: Egghead"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Egghead, %capitao_nome%: a tecnologia de Vegapunk esta 500 anos a frente, e o Governo Mundial quer silencia-lo.</p>"
+      botao: "Protegemos Vegapunk."
+      aceitar: true
+  objetivo: "Converse sobre Egghead"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 32
+32:
+  titulo: "Rumo a Egghead"
+  progresso: { tipo: ilha, ilha: 54 }
+  objetivo: "Chegue em Egghead"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 33
+33:
+  titulo: "Problemas em Egghead"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Rob Lucci despertado lidera a CP0 dentro da ilha. Pare-o.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Egghead"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 34
+34:
+  titulo: "Confronto em Egghead"
+  atacar_rdm_id: 140
+  progresso: { tipo: rdm, rdm_id: 140, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Rob Lucci despertado lidera a CP0 dentro da ilha. Pare-o.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Egghead"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 35
+35:
+  titulo: "Incursao em Egghead"
+  progresso: { tipo: incursao, ilha: 54, adversario: 3 }
+  objetivo: "Complete a incursao de Egghead"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 36
+36:
+  titulo: "Egghead libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Saturn recuou e a mensagem de Vegapunk ecoou pelo mundo. Resta Elbaf, a terra dos gigantes.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Egghead"
+  recompensas:
+    - tipo: xp
+      quant: 3000
+    - tipo: berries
+      quant: 200000
+  next: 37
+37:
+  titulo: "Capitulo 7: Elbaf"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Elbaf, %capitao_nome%: gigantes, a arvore do mundo e Loki, o principe amaldicoado, acorrentado nas raizes. Os Cavaleiros de Deus ja chegaram.</p>"
+      botao: "Pelos gigantes e pela verdade."
+      aceitar: true
+  objetivo: "Converse sobre Elbaf"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 38
+38:
+  titulo: "Rumo a Elbaf"
+  progresso: { tipo: ilha, ilha: 55 }
+  objetivo: "Chegue em Elbaf"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 39
+39:
+  titulo: "Problemas em Elbaf"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Gunko, Cavaleira de Deus, bloqueia o caminho com suas flechas.</p>"
+      botao: "Deixa comigo."
+      aceitar: true
+  objetivo: "Prepare-se em Elbaf"
+  recompensas:
+    - tipo: xp
+      quant: 500
+    - tipo: berries
+      quant: 50000
+  next: 40
+40:
+  titulo: "Confronto em Elbaf"
+  atacar_rdm_id: 141
+  progresso: { tipo: rdm, rdm_id: 141, quant: 1 }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Gunko, Cavaleira de Deus, bloqueia o caminho com suas flechas.</p>"
+      atacar: true
+  objetivo: "Derrote o guardiao de Elbaf"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 41
+41:
+  titulo: "Incursao em Elbaf"
+  progresso: { tipo: incursao, ilha: 55, adversario: 3 }
+  objetivo: "Complete a incursao de Elbaf"
+  recompensas:
+    - tipo: xp
+      quant: 1000
+    - tipo: berries
+      quant: 100000
+  next: 42
+42:
+  titulo: "Elbaf libertada"
+  aceitavel: true
+  progresso: { tipo: fake }
+  dialogo:
+    0:
+      formato: npc
+      npc_nome: Jacob - O Leprechaun
+      npc_id: 13
+      mensagem: "<p>Loki foi vencido e Elbaf esta livre. So resta uma ilha, %capitao_nome%: Laugh Tail. Boa viagem, futuro Rei dos Piratas.</p>"
+      botao: "Seguimos viagem."
+      aceitar: true
+  objetivo: "Despedida de Elbaf"
+  recompensas:
+    - tipo: xp
+      quant: 3100
+    - tipo: berries
+      quant: 200000
+  next: 0

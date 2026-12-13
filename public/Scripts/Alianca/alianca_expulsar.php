@@ -73,4 +73,3 @@ $connection->run($query) or die("nao foi possivel expulsar");
 
 echo ("Membro expulso");
 ?>
-

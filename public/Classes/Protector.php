@@ -194,6 +194,10 @@ class Protector
                 $this->need_tripulacao();
                 $this->need_campanha_enies_lobby();
                 break;
+            case "campanhaNovoMundo":
+                $this->need_tripulacao();
+                $this->need_campanha_novo_mundo();
+                break;
             case "admin-estatisticas":
             case "admin-combinacaoferreiro":
             case "admin-combinacaoartesao":
@@ -282,6 +286,13 @@ class Protector
     public function need_campanha_enies_lobby()
     {
         if (! $this->userDetails->tripulacao["campanha_enies_lobby"]) {
+            $this->exit_error("Você não liberou essa campanha ainda");
+        }
+    }
+
+    public function need_campanha_novo_mundo()
+    {
+        if (empty($this->userDetails->tripulacao["campanha_novo_mundo"])) {
             $this->exit_error("Você não liberou essa campanha ainda");
         }
     }

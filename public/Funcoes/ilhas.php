@@ -109,6 +109,29 @@ if (! function_exists('nome_ilha')) {
             case 47:
                 return "Laugh Tail";
 
+            case 48:
+                return "Skypea";
+            case 49:
+                return "Ilha dos Homens-Peixe";
+            case 50:
+                return "Dressrosa";
+            case 51:
+                return "Zou";
+            case 52:
+                return "Whole Cake Island";
+            case 53:
+                return "Wano";
+            case 54:
+                return "Egghead";
+            case 55:
+                return "Elbaf";
+            case 56:
+                return "Jaya";
+            case 57:
+                return "Amazon Lily";
+            case 58:
+                return "Marineford";
+
             // outras
             case 101:
                 return "Impel Down";
@@ -183,7 +206,7 @@ function get_coord_ilha_from_cache($ilha, $cache)
             return $ilha_data;
         }
     }
-    return null;
+    return array("x" => 0, "y" => 0);
 }
 
 function get_ilha_by_coord($x, $y)

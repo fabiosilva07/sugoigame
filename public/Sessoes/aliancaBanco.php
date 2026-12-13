@@ -83,7 +83,7 @@
         </div>
     <?php endif; ?>
     <h3>Itens no Banco da
-        <? if ($usuario["faccao"] == 0)
+        <?php if ($usuario["faccao"] == 0)
             echo "Frota";
         else
             echo "Aliança"; ?>
@@ -130,7 +130,7 @@
                             </button>
                         </div>
                     </div>
-                <? endif; ?>
+                <?php endif; ?>
             </div>
         <?php endforeach; ?>
     </div>

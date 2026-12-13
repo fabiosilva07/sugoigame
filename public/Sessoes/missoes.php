@@ -159,7 +159,7 @@
                             <p>
                                 Chefe da Ilha
                             </p>
-                            <?php if (! $chefe_derrotado_data["recompensa_recebida"]) : ?>
+                            <?php if (! ($chefe_derrotado_data["recompensa_recebida"] ?? false)) : ?>
                                 <?php
                                 $chefes_ilha = DataLoader::load("chefes_ilha");
 
@@ -185,7 +185,7 @@
                                         </button>
                                     </p>
                                 <?php else : ?>
-                                    <?php if (! $chefe_derrotado_data["recompensa_recebida"]) : ?>
+                                    <?php if (! ($chefe_derrotado_data["recompensa_recebida"] ?? false)) : ?>
                                         <p>
                                             <button class="btn btn-success link_send" href="link_Missoes/receber_recompensa_chefe.php">
                                                 Receber a recompensa

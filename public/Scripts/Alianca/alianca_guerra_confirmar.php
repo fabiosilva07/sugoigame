@@ -66,4 +66,3 @@ $connection->run($query) or die("nao foi possivel cancelar o convite");
 
 echo ("Desafio aceito!");
 ?>
-

@@ -127,7 +127,7 @@ if (!validate_number($pers)) {
         $protector->exit_error("Este personagem ainda não tem o nível de profissão adequado para criar essa receita");
     }
 
-    $xp = $receita["lvl"] == $personagem["profissao_lvl"] ? 10 : 5;
+    $xp = $receita["lvl"] == $personagem["profissao_lvl"] ? 25 : 10;
 
     $new_xp = min($personagem["profissao_xp_max"], $personagem["profissao_xp"] + ($xp * $quant));
 

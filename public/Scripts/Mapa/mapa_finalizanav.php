@@ -68,7 +68,7 @@ if ($xp >= $userDetails->navio["xp_max"]) {
 
 if ($userDetails->navegadores) {
     $connection->run(
-        "UPDATE tb_personagens SET profissao_xp = profissao_xp + 1
+        "UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 5)
         WHERE id = ? AND profissao_xp < profissao_xp_max AND profissao = " . PROFISSAO_NAVEGADOR,
         "i", $userDetails->tripulacao["id"]
     );

@@ -46,4 +46,3 @@ if ($result->count() != 0 and $usuario["navio_reparo"] == 0) {
 	echo ("#voce nao cumpre os requisitos necessários para concertar o navio.");
 }
 ?>
-

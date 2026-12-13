@@ -4,6 +4,7 @@ include_once(dirname(__FILE__) . "/BuffTripulacao.php");
 include_once(dirname(__FILE__) . "/Campanha.php");
 include_once(dirname(__FILE__) . "/CampanhaEniesLobby.php");
 include_once(dirname(__FILE__) . "/CampanhaImpelDown.php");
+include_once(dirname(__FILE__) . "/CampanhaNovoMundo.php");
 require_once(dirname(__FILE__) . "/Combate.php");
 require_once(dirname(__FILE__) . "/CombateBot.php");
 require_once(dirname(__FILE__) . "/CombateLogger.php");

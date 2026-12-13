@@ -341,5 +341,5 @@
             <?= PRECO_GOLD_TROCAR_BANDEIRA ?> <img src="Imagens/Icones/Gold.png">
             Mudar
         </button>
-    <? endif; ?>
+    <?php endif; ?>
 </div>

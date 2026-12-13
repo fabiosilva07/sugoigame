@@ -26,7 +26,8 @@ define('EMAIL_FORMAT_2', "/^[A-Za-z0-9_\\-\\.]+@[A-Za-z0-9_\\-\\.]{2,}\\.[A-Za-z
 define('DATA_FORMAT', "/^\\d{4}-\\d{1,2}-\\d{1,2}$/");
 define('COORD_FORMAT', "/^\\d{1,3}_\\d{1,3}$/");
 
-define('IS_BETA', true);
+// Ajuste local: sem beta fechado no servidor local (login nao exige beta=1).
+define('IS_BETA', false);
 
 define('BONUS_GOLD_ATIVACAO', 300);
 
@@ -43,7 +44,7 @@ define('COD_CASCO_KAIROUSEKI', 2);
 
 define('SKILLS_ICONS_MAX', 512);
 
-define('PERSONAGENS_MAX', 369);
+define('PERSONAGENS_MAX', 433);
 
 define('MAX_POINTS_MANTRA', 20);
 define('MAX_POINTS_ARMAMENTO', 20);

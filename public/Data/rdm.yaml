@@ -1301,10 +1301,10 @@
   xp: 500
   battle_back: 43
 
-66: # Ilha Yukiryu => lvl 48 => (192 + 65) => 257 * 15 => 3855 pontos
+66: # Ilha Yukiryu, chefe Monet (antes Gombe, o gato) => lvl 48 => (192 + 65) => 257 * 15 => 3855 pontos
   id: 66
-  nome: Gombe, o gato
-  img: 68
+  nome: Monet, a Mulher da Neve
+  img: 123
   atk: 100
   def: 50
   agl: 30
@@ -1347,10 +1347,10 @@
   dex: 50
   con: 15
   vit: 150
-  hp: 220000
+  hp: 420000
   zona: 9001
-  xp: 500
-  battle_back: 1
+  xp: 3200
+  battle_back: 75
 69:
   id: 69
   nome: Raposa Celestial
@@ -2230,6 +2230,23 @@
   hp: 50000
   xp: 100
 
+124: # Skypea => chefe Enel lvl 29
+  id: 124
+  nome: Enel, o Deus de Skypea
+  img: 105
+  atk: 100
+  def: 27
+  agl: 35
+  res: 25
+  pre: 50
+  dex: 30
+  con: 15
+  vit: 150
+  hp: 90000
+  zona: 9001
+  xp: 500
+  battle_back: 15
+
 9998:
   id: 9998
   nome: Jogador Chefe da Ilha
@@ -2261,3 +2278,275 @@
   zona: 9999
   xp: 300
   haki: 1
+125: # expansao Novo Mundo
+  id: 125
+  nome: Hody Jones
+  img: 106
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 240000
+  zona: 9001
+  xp: 2500
+  battle_back: 65
+126: # expansao Novo Mundo
+  id: 126
+  nome: Donquixote Doflamingo
+  img: 107
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 260000
+  zona: 9001
+  xp: 2600
+  battle_back: 66
+127: # expansao Novo Mundo
+  id: 127
+  nome: Guardioes de Zou
+  img: 108
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 280000
+  zona: 9001
+  xp: 2700
+  battle_back: 67
+128: # expansao Novo Mundo
+  id: 128
+  nome: Charlotte Linlin, a Big Mom
+  img: 109
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 300000
+  zona: 9001
+  xp: 2800
+  battle_back: 68
+129: # expansao Novo Mundo
+  id: 129
+  nome: Kaido, a Criatura Mais Forte
+  img: 110
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 320000
+  zona: 9001
+  xp: 2900
+  battle_back: 69
+130: # expansao Novo Mundo
+  id: 130
+  nome: Jaygarcia Saturn
+  img: 111
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 340000
+  zona: 9001
+  xp: 3000
+  battle_back: 70
+131: # expansao Novo Mundo
+  id: 131
+  nome: Loki, o Principe Amaldicoado
+  img: 112
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 360000
+  zona: 9001
+  xp: 3100
+  battle_back: 71
+132: # expansao Novo Mundo
+  id: 132
+  nome: Bellamy, a Hiena
+  img: 113
+  atk: 100
+  def: 40
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 90000
+  zona: 9001
+  xp: 700
+  battle_back: 72
+133: # expansao Novo Mundo
+  id: 133
+  nome: Boa Hancock
+  img: 114
+  atk: 100
+  def: 40
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 130000
+  zona: 9001
+  xp: 700
+  battle_back: 73
+134: # expansao Novo Mundo
+  id: 134
+  nome: Akainu, o Almirante Magma
+  img: 115
+  atk: 100
+  def: 40
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 170000
+  zona: 9001
+  xp: 700
+  battle_back: 74
+135: # expansao Novo Mundo
+  id: 135
+  nome: Vander Decken IX
+  img: 116
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 120000
+  zona: 9001
+  xp: 1000
+  battle_back: 65
+136: # expansao Novo Mundo
+  id: 136
+  nome: Pica
+  img: 117
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 140000
+  zona: 9001
+  xp: 1000
+  battle_back: 66
+137: # expansao Novo Mundo
+  id: 137
+  nome: Jack, a Seca (guardiao)
+  img: 118
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 160000
+  zona: 9001
+  xp: 1000
+  battle_back: 67
+138: # expansao Novo Mundo
+  id: 138
+  nome: Charlotte Cracker
+  img: 119
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 180000
+  zona: 9001
+  xp: 1000
+  battle_back: 68
+139: # expansao Novo Mundo
+  id: 139
+  nome: King, a Conflagracao
+  img: 120
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 200000
+  zona: 9001
+  xp: 1000
+  battle_back: 69
+140: # expansao Novo Mundo
+  id: 140
+  nome: Rob Lucci Despertado
+  img: 121
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 220000
+  zona: 9001
+  xp: 1000
+  battle_back: 70
+141: # expansao Novo Mundo
+  id: 141
+  nome: Gunko, Cavaleira de Deus
+  img: 122
+  atk: 100
+  def: 50
+  agl: 35
+  res: 40
+  pre: 70
+  dex: 55
+  con: 15
+  vit: 150
+  hp: 240000
+  zona: 9001
+  xp: 1000
+  battle_back: 71

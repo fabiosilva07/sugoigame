@@ -53,4 +53,3 @@ $connection->run($query) or die("nao foi possivel expulsar");
 
 header("location:../../?ses=aliancaCriar");
 ?>
-

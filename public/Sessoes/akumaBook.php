@@ -30,7 +30,7 @@
     ?>
 
     <div class="row">
-        <? foreach ($page as $akuma) : ?>
+        <?php foreach ($page as $akuma) : ?>
             <?php
             $habilidades_akuma = array_filter($habilidades, function ($habilidade) use ($akuma) {
                 return $habilidade["cod_akuma"] == $akuma["cod_akuma"];

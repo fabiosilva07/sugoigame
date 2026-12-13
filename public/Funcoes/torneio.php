@@ -73,7 +73,7 @@ function inicia_torneio($torneio)
             ")";
     }
 
-    $connection->run($query . implode($query_parts, ","));
+    $connection->run($query . implode(",", $query_parts));
 }
 
 function inicia_torneio_bkp($torneio)
@@ -306,7 +306,7 @@ function inicia_torneio_bkp($torneio)
                 ")";
         }
 
-        $connection->run($query . implode($query_parts, ","));
+        $connection->run($query . implode(",", $query_parts));
     }
 }
 

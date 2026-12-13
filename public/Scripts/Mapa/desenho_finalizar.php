@@ -71,7 +71,7 @@ if ($userDetails->tripulacao["desenho"] > atual_segundo()) {
 
 $connection->run("UPDATE tb_usuarios SET desenho= $tempo WHERE id = ?", "i", $userDetails->tripulacao["id"]);
 
-$xp = $cartografo["profissao_xp"] + 1;
+$xp = $cartografo["profissao_xp"] + 10;
 if ($xp > $cartografo["profissao_xp_max"]) {
     $xp = $cartografo["profissao_xp_max"];
 }

@@ -74,4 +74,3 @@ $connection->run($query) or die("Não foi possivel alterar permissoes");
 
 header("location:../../?ses=alianca&msg2=Permissões alteradas");
 ?>
-

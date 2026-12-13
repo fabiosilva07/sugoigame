@@ -165,4 +165,3 @@ $connection->run($query) or die("nao foi possivel equipar o item");
 
 echo ":equipamentos&outro=" . $personagem["cod"];
 ?>
-

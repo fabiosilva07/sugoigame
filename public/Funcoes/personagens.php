@@ -219,7 +219,7 @@ function preco_selo_exp($pers)
     <div id="personagem-<?= $pers["cod"] ?>"
         class="tab-pane <?= $cod ? ($pers["cod"] == $cod ? "active" : "") : ($index == 0 ? "active" : "") ?>">
     <?php } ?>
-    <?php function render_personagem_panel_bottom()
+<?php function render_personagem_panel_bottom()
     { ?>
     </div>
 <?php } ?>
@@ -232,7 +232,7 @@ function preco_selo_exp($pers)
         <div class="col-md-9 col-xs-12">
             <div class="panel panel-default">
             <?php } ?>
-            <?php function render_personagem_sub_panel_with_img_bottom()
+<?php function render_personagem_sub_panel_with_img_bottom()
             { ?>
             </div>
         </div>
@@ -395,4 +395,3 @@ function preco_selo_exp($pers)
         </div>
     </div>
 <?php } ?>
-

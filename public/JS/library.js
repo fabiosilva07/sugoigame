@@ -817,7 +817,7 @@ function loadMapaCartografo(marId, mapId) {
                 $("#mapa_cartografo_oceano")
                     .css(
                         "background",
-                        'url("Imagens/Mapa/Mapa_Cartografo/' + marId + '.jpg")'
+                        'url("Imagens/Mapa/Mapa_Cartografo/' + marId + '.jpg?v=2")'
                     )
                     .css("height", "auto")
                     .css("width", "1000px")

@@ -61,4 +61,3 @@ $connection->run($query) or die("nao foi possivel expulsar");
 
 echo ("Autoridade alterada");
 ?>
-

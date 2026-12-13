@@ -20,12 +20,12 @@
 </style>
 <body>
 	<div class="mini_selected" style="background: url('../Imagens/1/Conteudo/back.jpg'); border: 1px solid #9d6f31">
-		<? 
+		<?php 
 		include "../Funcoes/habilidade_random.php"; 
 		$habilidade=habilidade_random();
 		?>
-		Nome: <input style="border: none;" type="text" value="<? echo $habilidade["nome"] ?>"><br>
-		Descrição: <textarea style="width:450px; height: 50px; border: none;"><? echo $habilidade["descricao"] ?></textarea><br><br>
+		Nome: <input style="border: none;" type="text" value="<?php echo $habilidade["nome"] ?>"><br>
+		Descrição: <textarea style="width:450px; height: 50px; border: none;"><?php echo $habilidade["descricao"] ?></textarea><br><br>
 		<button onclick="window.location.reload()">Nova</button>
 	</div>
 </body>

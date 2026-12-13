@@ -31,4 +31,3 @@ if ((($usuario["ilha"] == 42 and $usuario["faccao"] == 1)
 
 echo ("Bem Vindo ao Novo Mundo!");
 ?>
-

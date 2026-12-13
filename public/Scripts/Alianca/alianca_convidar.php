@@ -106,4 +106,3 @@ $connection->run($query) or die("Erro ao enviar mensagem, tente novamente ou con
 echo ("Convite enviado!");
 
 ?>
-

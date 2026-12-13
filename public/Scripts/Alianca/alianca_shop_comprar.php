@@ -73,4 +73,3 @@ if ($cont != 0) {
     echo ("#você nao pode comprar este item.");
 }
 ?>
-

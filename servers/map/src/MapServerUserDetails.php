@@ -112,8 +112,112 @@ class MapServerUserDetails extends UserDetails
         return $me;
     }
 
+
+    // Mundo vivo: faz as tripulacoes bot navegarem entre ilhas do mesmo mar,
+    // um quadro por vez, para poderem ser encontradas no oceano. Avanca de
+    // forma preguicosa sempre que alguem pede o campo de visao.
+    private function avanca_bots(Navigation $navigation)
+    {
+        try {
+            $agora = time();
+            $ilhas = array(
+                1 => array(428, 31), 2 => array(373, 30), 3 => array(352, 52),
+                4 => array(368, 76), 5 => array(335, 48), 6 => array(331, 19),
+                7 => array(309, 71), 8 => array(70, 51), 9 => array(107, 25),
+                10 => array(124, 26), 11 => array(170, 31), 12 => array(149, 48),
+                13 => array(130, 70), 14 => array(144, 85), 15 => array(424, 341),
+                16 => array(415, 311), 17 => array(384, 294), 18 => array(353, 318),
+                19 => array(336, 286), 20 => array(304, 318), 21 => array(289, 292),
+                22 => array(35, 337), 23 => array(45, 296), 24 => array(81, 290),
+                25 => array(104, 308), 26 => array(127, 329), 27 => array(166, 325),
+                28 => array(157, 289)
+            );
+            $bots = $this->connection->run(
+                "SELECT id, x, y, navegacao_destino, navegacao_inicio, navegacao_fim, bot_ritmo
+                 FROM tb_usuarios WHERE is_bot = 1 AND mar_visivel = 1"
+            )->fetch_all_array();
+            foreach ($bots as $bot) {
+                $ritmo = (int) ($bot["bot_ritmo"] ?? 2);
+                $seg_quadro = $ritmo == 1 ? 6.0 : ($ritmo == 3 ? 2.5 : 4.0);
+                $x = (int) $bot["x"];
+                $y = (int) $bot["y"];
+                if ($bot["navegacao_destino"]) {
+                    $d = explode("_", $bot["navegacao_destino"]);
+                    $dx = (int) $d[0];
+                    $dy = (int) $d[1];
+                    $inicio = (float) $bot["navegacao_inicio"];
+                    $passos = (int) floor(($agora - $inicio) / $seg_quadro);
+                    if ($passos <= 0) {
+                        continue;
+                    }
+                    $passos = min($passos, 400);
+                    for ($i = 0; $i < $passos; $i++) {
+                        if (abs($dx - $x) <= 1 && abs($dy - $y) <= 1) {
+                            break;
+                        }
+                        $nx = $x + ($dx > $x ? 1 : ($dx < $x ? -1 : 0));
+                        $ny = $y + ($dy > $y ? 1 : ($dy < $y ? -1 : 0));
+                        if ($navigation->collide(array("x" => $nx, "y" => $ny), 99)) {
+                            if (!$navigation->collide(array("x" => $nx, "y" => $y), 99)) {
+                                $ny = $y;
+                            } elseif (!$navigation->collide(array("x" => $x, "y" => $ny), 99)) {
+                                $nx = $x;
+                            } else {
+                                break;
+                            }
+                        }
+                        $x = $nx;
+                        $y = $ny;
+                    }
+                    if (abs($dx - $x) <= 1 && abs($dy - $y) <= 1) {
+                        // Chegou: ancora e pausa antes da proxima viagem.
+                        $pausa = $agora + (int) (rand(300, 1200) / ($ritmo == 3 ? 2 : 1));
+                        $this->connection->run(
+                            "UPDATE tb_usuarios SET x = ?, y = ?, res_x = ?, res_y = ?,
+                             navegacao_destino = null, navegacao_inicio = null, navegacao_fim = ?
+                             WHERE id = ?",
+                            "iiiiii", array($x, $y, $dx, $dy, $pausa, $bot["id"])
+                        );
+                    } else {
+                        $direcao = $this->get_direction(array("x" => $x, "y" => $y), array("x" => $dx, "y" => $dy));
+                        $this->connection->run(
+                            "UPDATE tb_usuarios SET x = ?, y = ?, direcao_navio = ?,
+                             navegacao_inicio = ?, navegacao_fim = ? WHERE id = ?",
+                            "iiidii", array($x, $y, $direcao, $agora, $agora + $seg_quadro, $bot["id"])
+                        );
+                    }
+                } elseif (!$bot["navegacao_fim"] || (float) $bot["navegacao_fim"] <= $agora) {
+                    // Ancorado e pausa vencida: parte para outra ilha do mesmo mar.
+                    $atual = null;
+                    $menor = PHP_INT_MAX;
+                    foreach ($ilhas as $ilha => $xy) {
+                        $dist = abs($xy[0] - $x) + abs($xy[1] - $y);
+                        if ($dist < $menor) {
+                            $menor = $dist;
+                            $atual = $ilha;
+                        }
+                    }
+                    $inicio_mar = (int) (floor(($atual - 1) / 7) * 7) + 1;
+                    do {
+                        $nova = $inicio_mar + rand(0, 6);
+                    } while ($nova == $atual);
+                    $xy = $ilhas[$nova];
+                    $direcao = $this->get_direction(array("x" => $x, "y" => $y), array("x" => $xy[0], "y" => $xy[1]));
+                    $this->connection->run(
+                        "UPDATE tb_usuarios SET navegacao_destino = ?, direcao_navio = ?,
+                         navegacao_inicio = ?, navegacao_fim = ? WHERE id = ?",
+                        "sidii", array($xy[0] . "_" . $xy[1], $direcao, $agora, $agora + $seg_quadro, $bot["id"])
+                    );
+                }
+            }
+        } catch (Throwable $e) {
+            error_log("[mundo-vivo] avanca_bots: " . $e->getMessage());
+        }
+    }
+
     public function get_field_of_view(Navigation $navigation)
     {
+        $this->avanca_bots($navigation);
         $data = array(
             "me" => $this->get_public_data(),
             "players" => $this->connection->run(
@@ -419,15 +523,26 @@ class MapServerUserDetails extends UserDetails
 
         $percent = (rand(5, 10) + $this->lvl_carpinteiro) / 100;
 
+        $hp_antes = $this->navio["hp_teste"];
         $cura = round($percent * $this->navio["hp_max"]);
-        $this->navio["hp_teste"] = min($this->navio["hp_max"], $this->navio["hp_teste"] + $cura);
+        $this->navio["hp_teste"] = min($this->navio["hp_max"], $hp_antes + $cura);
+        $restaurado = $this->navio["hp_teste"] - $hp_antes;
+
+        if ($restaurado <= 0) {
+            return 0;
+        }
 
         $this->connection->run("UPDATE tb_usuario_navio SET hp_teste = ?, ultima_cura = ? WHERE id = ?",
             "iii", array($this->navio["hp_teste"], atual_segundo(), $this->tripulacao["id"]));
         $this->navio["ultima_cura"] = atual_segundo();
 
+        // Restaurar o navio no oceano e trabalho do carpinteiro: XP de
+        // profissao igual ao HP realmente restaurado, mesmo criterio do
+        // reparo com tempo de espera. Navio sem dano nao restaura nem da XP.
+        $this->xp_for_profissao($restaurado, PROFISSAO_CARPINTEIRO);
+
         unset($this->tripulacao);
-        return $cura;
+        return $restaurado;
     }
 
     public function dispara($target, Navigation $navigation)

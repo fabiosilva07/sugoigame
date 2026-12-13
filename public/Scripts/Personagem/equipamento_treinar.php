@@ -94,4 +94,3 @@ $connection->run($query) or die("Nao foi possivel treinar");
 
 echo ":equipamentos&outro=" . $personagem["cod"];
 ?>
-

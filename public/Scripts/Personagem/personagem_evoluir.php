@@ -15,7 +15,7 @@ if ($personagem["xp"] < $personagem["xp_max"]) {
     $protector->exit_error("Esse personagem nao tem experiência suficiente para evoluir.");
 }
 
-if ($personagem["lvl"] >= 50) {
+if ($personagem["lvl"] >= 58) {
     $protector->exit_error("Esse personagem já atingiu o nível máximo.");
 }
 
@@ -45,7 +45,7 @@ $connection->run("UPDATE tb_personagens
 $max_lvls_for_reputacao = 50 * 15;
 $lvls_tripulacao        = $connection->run("SELECT SUM(lvl) AS lvls FROM tb_personagens WHERE id = ?", "i", $userDetails->tripulacao["id"])->fetch_array()["lvls"];
 if ($lvls_tripulacao <= $max_lvls_for_reputacao) {
-    $connection->run("UPDATE tb_usuarios SET reputacao = reputacao + 5, reputacao_mensal = reputacao_mensal + 5 WHERE id = ?", "i", $userDetails->tripulacao["id"]);
+    $connection->run("UPDATE tb_usuarios SET reputacao = reputacao + 1, reputacao_mensal = reputacao_mensal + 1 WHERE id = ?", "i", $userDetails->tripulacao["id"]);
 }
 
 if ($personagem["lvl"] == 1 AND $userDetails->tripulacao["cod_personagem"] == $personagem["cod"]) {

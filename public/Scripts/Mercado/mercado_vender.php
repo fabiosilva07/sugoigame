@@ -122,4 +122,3 @@ if ($conect) {
     echo ("#Você precisa estar logado para executar essa ação.");
 }
 ?>
-

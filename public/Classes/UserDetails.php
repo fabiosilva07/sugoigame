@@ -346,10 +346,10 @@ class UserDetails
             $haki_xp = $row['haki_xp'];
             $haki_xp_max = $row['haki_xp_max'];
             $haki_lvl = $row['haki_lvl'];
-            if (($xp >= $xp_max && $level < 50) || ($haki_xp > $haki_xp_max && $haki_lvl < HAKI_LVL_MAX)) {
+            if (($xp >= $xp_max && $level < 58) || ($haki_xp > $haki_xp_max && $haki_lvl < HAKI_LVL_MAX)) {
                 $runs = 0;
                 while ($xp >= $xp_max) {
-                    if ($level < 50) {
+                    if ($level < 58) {
                         $xp -= $xp_max;
                         $xp_max = formulaExp($level++);
 
@@ -641,7 +641,11 @@ class UserDetails
         if ($ilha == 0) {
             return FALSE;
         } else if ($ilha == 47) {
-            if ($this->tripulacao["faccao"] == FACCAO_PIRATA) {
+            // Expansao Novo Mundo: quem completou a jornada (nivel 57+)
+            // tambem pode entrar em Laugh Tail, nao so o vencedor da Era.
+            if ($this->capitao && $this->capitao["lvl"] >= 57) {
+                return TRUE;
+            } else if ($this->tripulacao["faccao"] == FACCAO_PIRATA) {
                 $rdp = get_value_varchar_variavel_global(VARIAVEL_VENCEDORES_ERA_PIRATA);
                 return ($rdp == $this->tripulacao["id"]);
             } else if ($this->tripulacao["faccao"] == FACCAO_MARINHA) {
@@ -1093,7 +1097,8 @@ class UserDetails
         global $connection;
         $ilhas = $connection->run("SELECT ilha, x, y FROM tb_mapa WHERE ilha <> 0")->fetch_all_array();
 
-        $mar = $this->ilha["mar"] == 4 ? 3 : ($this->ilha["mar"] == 3 ? 4 : $this->ilha["mar"]);
+        $mar_atual = $this->ilha["mar"] ?? 1;
+        $mar = $mar_atual == 4 ? 3 : ($mar_atual == 3 ? 4 : $mar_atual);
         $primeira_ilha = ($mar - 1) * 7 + 1;
         $segunda_ilha = ($mar - 1) * 7 + 2;
         $segunda_ilha_coord = get_coord_ilha_from_cache($segunda_ilha, $ilhas);
@@ -1111,7 +1116,7 @@ class UserDetails
         $coord_sabaody = get_coord_ilha_from_cache(42, $ilhas);
         $coord_mariejois = get_coord_ilha_from_cache(43, $ilhas);
 
-        return array(
+        $progress_info = array(
             0 => array(
                 "goal" => "Complete uma missão na ilha",
                 "link" => "missoes",
@@ -1176,7 +1181,9 @@ class UserDetails
                 "goal" => "Complete mais uma missão na ilha",
                 "link" => "missoes",
                 "rewards" => array("xp" => 0, "berries" => 1000, "dobroes" => 0),
-                "unlock" => [SISTEMA_ESTALEIRO],
+                // Ajuste local: SISTEMA_EQUIPAMENTOS nao era desbloqueado por
+                // nenhum objetivo (mercado/equipShop/materiais inacessiveis).
+                "unlock" => [SISTEMA_ESTALEIRO, SISTEMA_EQUIPAMENTOS],
                 "next" => 7,
                 "check_progress" => function () use ($primeira_ilha) {
                     return check_progress_missoes_realizadas($primeira_ilha, 3);
@@ -1626,7 +1633,13 @@ class UserDetails
                 "unlock" => [],
                 "next" => 52,
                 "check_progress" => function () {
-                    return $this->navio["cod_casco"] > 0;
+                    // Comprar joga o casco no inventario; equipar e passo
+                    // separado (exige carpinteiro). O objetivo e comprar.
+                    global $connection;
+                    return $this->navio["cod_casco"] > 0 || $connection->run(
+                        "SELECT * FROM tb_usuario_itens WHERE id = ? AND tipo_item = 3 AND cod_item > 0",
+                        "i", $this->tripulacao["id"]
+                    )->count() > 0;
                 }
             ),
             52 => array(
@@ -1636,7 +1649,11 @@ class UserDetails
                 "unlock" => [],
                 "next" => 53,
                 "check_progress" => function () {
-                    return $this->navio["cod_canhao"] > 0;
+                    global $connection;
+                    return $this->navio["cod_canhao"] > 0 || $connection->run(
+                        "SELECT * FROM tb_usuario_itens WHERE id = ? AND tipo_item = 12 AND cod_item > 0",
+                        "i", $this->tripulacao["id"]
+                    )->count() > 0;
                 }
             ),
             53 => array(
@@ -1682,7 +1699,7 @@ class UserDetails
             57 => array(
                 "goal" => "Entre na Grand Line",
                 "link" => "oceano",
-                "rewards" => array("xp" => 0, "berries" => 15000, "dobroes" => 0),
+                "rewards" => array("xp" => 700, "berries" => 15000, "dobroes" => 1),
                 "unlock" => [SISTEMA_DOMINIO_ILHA, SISTEMA_ALIANCAS, SISTEMA_TRIPULANTES_FORA_BARCO],
                 "next" => 58,
                 "check_progress" => function () {
@@ -1692,94 +1709,379 @@ class UserDetails
             58 => array(
                 "goal" => "Evolua o capitão até o nível 20",
                 "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 20000, "dobroes" => 0),
+                "rewards" => array("xp" => 700, "berries" => 20000, "dobroes" => 1),
                 "unlock" => [SISTEMA_HAKI],
                 "next" => 59,
                 "check_progress" => function () {
                     return $this->capitao["lvl"] >= 20;
                 }
             ),
-            59 => array(
-                "goal" => "Evolua o capitão até o nível 25",
-                "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 25000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 60,
-                "check_progress" => function () {
-                    return $this->capitao["lvl"] >= 25;
-                }
+        );
+
+        // Progressao guiada da Grand Line em diante (ajuste local).
+        // Mesmo ritmo pre-Grand Line: por ilha, viajar -> todas as missoes ->
+        // chefe -> incursao, com upgrades e marcos de nivel intercalados.
+        // XP por objetivo = XP de uma missao tipica da ilha (700 em toda a
+        // Grand Line/Novo Mundo/Skypea, ver Data/missoes.yaml); viajar da metade.
+        // Berries ~ metade da recompensa mediana de uma missao da ilha.
+        // A cadeia comeca no objetivo 59 para nao deslocar os indices 0-58
+        // ja coletados por quem esta jogando.
+        $ilhas_grand_line = array(
+            // ilha => berries base por objetivo
+            29 => 8000,   // Cabos Gemeos
+            30 => 9000,   // Whiskey Peak
+            31 => 10000,  // Little Garden
+            32 => 11000,  // Drum
+            33 => 12000,  // Rainbase
+            34 => 13000,  // Yuba
+            35 => 14000,  // Alubarna
+            36 => 15000,  // Nanohana
+            37 => 16000,  // Mock Town
+            48 => 17000,  // Skypea (entre Mock Town e South Grave)
+            38 => 17000,  // South Grave
+            39 => 18000,  // Long Ring Long Land
+            40 => 19000,  // Water 7
+            41 => 20000,  // Thriller Bark
+            42 => 21000,  // Sabaody
+            43 => 22000,  // Mariejois
+            44 => 23000,  // Punk Hazard (Novo Mundo)
+            45 => 24000,  // Yukiryu
+            46 => 25000,  // Raijin
+            49 => 26000,  // Ilha dos Homens-Peixe (expansao Novo Mundo)
+            50 => 27000,  // Dressrosa
+            51 => 28000,  // Zou
+            52 => 29000,  // Whole Cake Island
+            53 => 30000,  // Wano
+            54 => 31000,  // Egghead
+            55 => 32000,  // Elbaf
+            47 => 34000,  // Laugh Tail
+        );
+
+        // Objetivos extras inseridos apos o conjunto de cada ilha.
+        // Upgrades ancorados onde o item realmente vende (tb_ilha_itens):
+        // navio cod 3 vende nos Cabos Gemeos (29) e em Thriller Bark (41);
+        // navio cod 4 vende em Thriller Bark (41); casco cod 2 vende em
+        // Punk Hazard (44) e Laugh Tail (47).
+        $extras_apos_ilha = array(
+            29 => array(
+                array(
+                    "goal" => "Tenha um cartógrafo na tripulação para desenhar o mapa",
+                    "link" => "profissoesAprender",
+                    "rewards" => array("xp" => 700, "berries" => 8000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        foreach ($this->personagens as $pers) {
+                            if ($pers["profissao"] == PROFISSAO_CARTOGRAFO) {
+                                return true;
+                            }
+                        }
+                        return false;
+                    }
+                ),
             ),
-            60 => array(
-                "goal" => "Evolua o capitão até o nível 30",
-                "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 30000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 61,
-                "check_progress" => function () {
-                    return $this->capitao["lvl"] >= 30;
-                }
+            33 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 25",
+                    "link" => "status",
+                    "rewards" => array("xp" => 700, "berries" => 25000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 25;
+                    }
+                ),
             ),
-            61 => array(
-                "goal" => "Evolua o capitão até o nível 35",
-                "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 35000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 62,
-                "check_progress" => function () {
-                    return $this->capitao["lvl"] >= 35;
-                }
+            35 => array(
+                array(
+                    "goal" => "Aprimore o navio para carregar 9 tripulantes (estaleiro dos Cabos Gêmeos)",
+                    "link" => "estaleiro",
+                    "rewards" => array("xp" => 700, "berries" => 14000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->navio["cod_navio"] >= 3;
+                    }
+                ),
             ),
-            62 => array(
-                "goal" => "Evolua o capitão até o nível 40",
-                "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 40000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 63,
-                "check_progress" => function () {
-                    return $this->capitao["lvl"] >= 40;
-                }
+            36 => array(
+                array(
+                    "goal" => "Consiga 7 tripulantes",
+                    "link" => "recrutar",
+                    "rewards" => array("xp" => 700, "berries" => 15000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return check_progress_tripulantes_recrutados(7);
+                    }
+                ),
+                array(
+                    "goal" => "Evolua o capitão até o nível 30",
+                    "link" => "status",
+                    "rewards" => array("xp" => 700, "berries" => 30000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 30;
+                    }
+                ),
             ),
-            63 => array(
-                "goal" => "Evolua o capitão até o nível 45",
-                "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 45000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 64,
-                "check_progress" => function () {
-                    return $this->capitao["lvl"] >= 45;
-                }
+            38 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 35",
+                    "link" => "status",
+                    "rewards" => array("xp" => 700, "berries" => 35000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 35;
+                    }
+                ),
             ),
-            64 => array(
-                "goal" => "Entre no Novo Mundo",
-                "link" => "oceano",
-                "rewards" => array("xp" => 0, "berries" => 1000000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 65,
-                "check_progress" => function () {
-                    return check_progress_in_ilha(44);
-                }
+            40 => array(
+                array(
+                    "goal" => "Tenha um equipamento no inventário da tripulação",
+                    "link" => "equipShop",
+                    "rewards" => array("xp" => 700, "berries" => 19000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        global $connection;
+                        return $connection->run(
+                            "SELECT * FROM tb_usuario_itens WHERE id = ? AND tipo_item = ?",
+                            "ii", array($this->tripulacao["id"], TIPO_ITEM_EQUIPAMENTO)
+                        )->count() > 0;
+                    }
+                ),
             ),
-            65 => array(
-                "goal" => "Evolua o capitão até o nível 50",
-                "link" => "status",
-                "rewards" => array("xp" => 0, "berries" => 1000000, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 66,
-                "check_progress" => function () {
-                    return $this->capitao["lvl"] >= 50;
-                }
+            41 => array(
+                array(
+                    "goal" => "Aprimore o navio para carregar 12 tripulantes (estaleiro de Thriller Bark)",
+                    "link" => "estaleiro",
+                    "rewards" => array("xp" => 700, "berries" => 20000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->navio["cod_navio"] >= 4;
+                    }
+                ),
+                array(
+                    "goal" => "Evolua o capitão até o nível 40",
+                    "link" => "status",
+                    "rewards" => array("xp" => 700, "berries" => 40000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 40;
+                    }
+                ),
             ),
-            66 => array(
-                "goal" => "Chegue em Laftel",
-                "link" => "ranking",
-                "rewards" => array("xp" => 0, "berries" => 0, "dobroes" => 0),
-                "unlock" => [],
-                "next" => 66,
-                "check_progress" => function () {
-                    return check_progress_in_ilha(47);
-                }
+            42 => array(
+                array(
+                    "goal" => "Consiga 9 tripulantes",
+                    "link" => "recrutar",
+                    "rewards" => array("xp" => 700, "berries" => 21000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return check_progress_tripulantes_recrutados(9);
+                    }
+                ),
+            ),
+            43 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 45",
+                    "link" => "status",
+                    "rewards" => array("xp" => 700, "berries" => 45000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 45;
+                    }
+                ),
+                array(
+                    "goal" => "Entre no Novo Mundo",
+                    "link" => "oceano",
+                    "rewards" => array("xp" => 700, "berries" => 100000, "dobroes" => 2),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return check_progress_ilha_visitada(44) || check_progress_ilha_visitada(49);
+                    }
+                ),
+            ),
+            44 => array(
+                array(
+                    "goal" => "Compre o Casco Reforçado para o navio (estaleiro de Punk Hazard)",
+                    "link" => "estaleiro",
+                    "rewards" => array("xp" => 700, "berries" => 23000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        // Idem objetivo 51: vale comprar, nao precisa equipar.
+                        global $connection;
+                        return $this->navio["cod_casco"] >= 2 || $connection->run(
+                            "SELECT * FROM tb_usuario_itens WHERE id = ? AND tipo_item = 3 AND cod_item >= 2",
+                            "i", $this->tripulacao["id"]
+                        )->count() > 0;
+                    }
+                ),
+            ),
+            45 => array(
+                array(
+                    "goal" => "Consiga 12 tripulantes",
+                    "link" => "recrutar",
+                    "rewards" => array("xp" => 700, "berries" => 24000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return check_progress_tripulantes_recrutados(12);
+                    }
+                ),
+                array(
+                    "goal" => "Evolua o capitão até o nível 50",
+                    "link" => "status",
+                    "rewards" => array("xp" => 700, "berries" => 250000, "dobroes" => 2),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 50;
+                    }
+                ),
+            ),
+            49 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 51",
+                    "link" => "status",
+                    "rewards" => array("xp" => 2500, "berries" => 51000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 51;
+                    }
+                ),
+            ),
+            50 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 52",
+                    "link" => "status",
+                    "rewards" => array("xp" => 2600, "berries" => 52000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 52;
+                    }
+                ),
+            ),
+            51 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 53",
+                    "link" => "status",
+                    "rewards" => array("xp" => 2700, "berries" => 53000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 53;
+                    }
+                ),
+            ),
+            52 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 54",
+                    "link" => "status",
+                    "rewards" => array("xp" => 2800, "berries" => 54000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 54;
+                    }
+                ),
+            ),
+            53 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 55",
+                    "link" => "status",
+                    "rewards" => array("xp" => 2900, "berries" => 55000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 55;
+                    }
+                ),
+            ),
+            54 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 56",
+                    "link" => "status",
+                    "rewards" => array("xp" => 3000, "berries" => 56000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 56;
+                    }
+                ),
+            ),
+            55 => array(
+                array(
+                    "goal" => "Evolua o capitão até o nível 57",
+                    "link" => "status",
+                    "rewards" => array("xp" => 3100, "berries" => 57000, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () {
+                        return $this->capitao["lvl"] >= 57;
+                    }
+                ),
             ),
         );
+
+        // XP por objetivo nas ilhas da expansao (missao tipica da ilha);
+        // demais ilhas mantem 700. Teto de nivel subiu para 58.
+        $xp_por_ilha = array(49 => 2500, 50 => 2600, 51 => 2700, 52 => 2800,
+            53 => 2900, 54 => 3000, 55 => 3100, 47 => 3200);
+        $proximo = 59;
+        foreach ($ilhas_grand_line as $ilha => $berries_base) {
+            $xp_ilha = isset($xp_por_ilha[$ilha]) ? $xp_por_ilha[$ilha] : 700;
+            $coord = get_coord_ilha_from_cache($ilha, $ilhas);
+            $objetivos_ilha = array(
+                array(
+                    "goal" => "Viaje até " . nome_ilha($ilha) . " em " . get_human_location($coord["x"], $coord["y"]),
+                    "link" => "oceano",
+                    "rewards" => array("xp" => (int) ($xp_ilha / 2), "berries" => $berries_base, "dobroes" => 0),
+                    "unlock" => [],
+                    "check_progress" => function () use ($ilha) {
+                        return check_progress_ilha_visitada($ilha);
+                    }
+                ),
+                array(
+                    "goal" => "Complete todas as missões de " . nome_ilha($ilha),
+                    "link" => "missoes",
+                    "rewards" => array("xp" => $xp_ilha, "berries" => $berries_base, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () use ($ilha) {
+                        return check_progress_missoes_realizadas($ilha, -1);
+                    }
+                ),
+                array(
+                    "goal" => "Derrote o chefe de " . nome_ilha($ilha),
+                    "link" => "missoes",
+                    "rewards" => array("xp" => $xp_ilha, "berries" => $berries_base, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () use ($ilha) {
+                        return check_progress_chefe_ilha_derrotado($ilha);
+                    }
+                ),
+                array(
+                    "goal" => "Complete a incursão de " . nome_ilha($ilha),
+                    "link" => "incursao",
+                    "rewards" => array("xp" => $xp_ilha, "berries" => $berries_base, "dobroes" => 1),
+                    "unlock" => [],
+                    "check_progress" => function () use ($ilha) {
+                        return check_progress_incursao_realizada($ilha);
+                    }
+                ),
+            );
+            if (isset($extras_apos_ilha[$ilha])) {
+                $objetivos_ilha = array_merge($objetivos_ilha, $extras_apos_ilha[$ilha]);
+            }
+            foreach ($objetivos_ilha as $objetivo) {
+                $objetivo["next"] = $proximo + 1;
+                $progress_info[$proximo] = $objetivo;
+                $proximo++;
+            }
+        }
+
+        // Objetivo final, sem recompensa (next aponta para ele mesmo).
+        $progress_info[$proximo] = array(
+            "goal" => "Chegue em Laftel",
+            "link" => "ranking",
+            "rewards" => array("xp" => 0, "berries" => 0, "dobroes" => 0),
+            "unlock" => [],
+            "next" => $proximo,
+            "check_progress" => function () {
+                return check_progress_in_ilha(47);
+            }
+        );
+
+        return $progress_info;
     }
 
     public function get_progress_info()
@@ -1799,7 +2101,7 @@ class UserDetails
     public function get_progress_reward()
     {
         $all_progress_info = $this->get_all_progress_info();
-        if (isset($all_progress_info[$this->tripulacao["progress"]])) {
+        if (isset($all_progress_info[$this->tripulacao["progress"] ?? -1])) {
             return $all_progress_info[$this->tripulacao["progress"]]["rewards"];
         } else {
             return null;
@@ -1825,7 +2127,7 @@ class UserDetails
         $sistemas = [];
         $progress = 0;
 
-        while ($progress != $this->tripulacao["progress"]) {
+        while ($progress != ($this->tripulacao["progress"] ?? 0)) {
             foreach ($progresses_info[$progress]["unlock"] as $sistema) {
                 $sistemas[] = $sistema;
             }
@@ -1877,8 +2179,21 @@ class UserDetails
         return null;
     }
 
+    // Evento de iniciante: XP em dobro nos primeiros 7 dias da conta.
+    public function evento_xp_iniciante_ativo()
+    {
+        if (empty($this->conta["cadastro"])) {
+            return false;
+        }
+        return strtotime($this->conta["cadastro"]) + 7 * 86400 > time();
+    }
+
     public function xp_for_all($quant)
     {
+        if ($this->evento_xp_iniciante_ativo()) {
+            $quant *= 2;
+        }
+
         if ($bonus = $this->buffs->get_efeito("bonus_xp")) {
             $quant += round($bonus * $quant);
         }
@@ -1888,10 +2203,10 @@ class UserDetails
             $quant_lvl_max *= $bonus;
         }
 
-        $this->connection->run("UPDATE tb_personagens SET xp = xp + ? WHERE id = ? AND lvl < 50 AND ativo = 1",
+        $this->connection->run("UPDATE tb_personagens SET xp = xp + ? WHERE id = ? AND lvl < 58 AND ativo = 1",
             "ii", array($quant, $this->tripulacao["id"]));
 
-        $this->connection->run("UPDATE tb_personagens SET xp = xp + ? WHERE id = ? AND lvl >= 50 AND ativo = 1",
+        $this->connection->run("UPDATE tb_personagens SET xp = xp + ? WHERE id = ? AND lvl >= 58 AND ativo = 1",
             "ii", array($quant_lvl_max, $this->tripulacao["id"]));
     }
     public function remove_xp_personagem($quant, $pers)

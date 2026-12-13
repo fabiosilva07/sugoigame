@@ -1,0 +1,88 @@
+# sugoigame local via Docker: web + banco + mapa (WebSocket) + chat
+# Uso: docker compose build && docker compose up -d
+# Jogo: http://localhost:8000
+name: sugoigame
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-sugoi_v2}
+      MARIADB_USER: ${DB_USER:-sugoi_local}
+      MARIADB_PASSWORD: ${DB_PASS:-sugoi_local_dev}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-sugoi_root_local_dev}
+    command: --character-set-server=utf8mb3 --collation-server=utf8mb3_unicode_ci
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/db/initdb:/docker-entrypoint-initdb.d:ro
+      - ./database-seed:/seed:ro
+    # Banco NAO publicado por padrao. Para inspecionar com um cliente SQL,
+    # descomente as duas linhas abaixo (so localhost):
+    # ports:
+    #   - "127.0.0.1:3306:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sugoigame-web:latest
+    restart: unless-stopped
+    environment:
+      SUGOI_ENV: dev
+      DB_HOST: db
+      DB_USER: ${DB_USER:-sugoi_local}
+      DB_PASS: ${DB_PASS:-sugoi_local_dev}
+      DB_NAME: ${DB_NAME:-sugoi_v2}
+      OCEANO_SERVER: localhost:${MAPA_PORT:-9000}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  mapa:
+    build:
+      context: .
+      dockerfile: Dockerfile.mapa
+    image: sugoigame-mapa:latest
+    restart: unless-stopped
+    environment:
+      SUGOI_ENV: dev
+      DB_HOST: db
+      DB_USER: ${DB_USER:-sugoi_local}
+      DB_PASS: ${DB_PASS:-sugoi_local_dev}
+      DB_NAME: ${DB_NAME:-sugoi_v2}
+      OCEANO_HOST: localhost
+    ports:
+      - "127.0.0.1:${MAPA_PORT:-9000}:9000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  chat:
+    build:
+      context: .
+      dockerfile: Dockerfile.chat
+    image: sugoigame-chat:latest
+    restart: unless-stopped
+    environment:
+      DB_HOST: db
+      DB_USER: ${DB_USER:-sugoi_local}
+      DB_PASS: ${DB_PASS:-sugoi_local_dev}
+      DB_NAME: ${DB_NAME:-sugoi_v2}
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:${CHAT_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

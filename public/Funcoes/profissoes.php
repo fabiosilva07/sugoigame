@@ -212,4 +212,3 @@ function render_painel_profissao($pers)
         </p>
     <?php endif; ?>
 <?php } ?>
-

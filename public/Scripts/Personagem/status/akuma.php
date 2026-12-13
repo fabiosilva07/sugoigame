@@ -96,4 +96,3 @@ if (! $pers) {
     }, $lvls, 2); ?>
 <?php endif; ?>
 <?php render_personagem_panel_bottom() ?>
-

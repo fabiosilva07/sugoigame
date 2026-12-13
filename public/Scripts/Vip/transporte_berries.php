@@ -48,4 +48,3 @@ $connection->run($query) or die("#Nao foi possivel iniciar navegação");
 
 echo ("%oceano");
 ?>
-

@@ -164,4 +164,3 @@ function render_vantagens_akuma($akuma)
         <?php endforeach; ?>
     <?php endif; ?>
 <?php } ?>
-

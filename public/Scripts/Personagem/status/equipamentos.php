@@ -199,8 +199,8 @@ if ($acessorio) {
                                         Equipar
                                     </button>
                                 <?php endif; ?>
-                            <? endif; ?>
-                        <? endif; ?>
+                            <?php endif; ?>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php endforeach; ?>
@@ -210,4 +210,3 @@ if ($acessorio) {
 
 
 <?php render_personagem_panel_bottom() ?>
-

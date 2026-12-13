@@ -87,4 +87,3 @@ $connection->run($query) or die("Nao foi possivel concluir a missao");
 echo ("-Missão concluida!");
 exit();
 ?>
-

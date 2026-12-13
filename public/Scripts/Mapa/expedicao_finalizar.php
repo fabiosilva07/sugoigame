@@ -36,14 +36,16 @@ if ($userDetails->tripulacao["expedicao"] > atual_segundo()) {
     }
 }
 
-if ($userDetails->ilha["mar"] <= 4) {
+// Faixa de recompensa pelo mar atual: itens com mergulho de 1 ate a faixa.
+$mar_atual = $userDetails->ilha["mar"] ?? 1;
+if ($mar_atual <= 4) {
     $mar = 1;
-} elseif ($userDetails->ilha["mar"] == 5) {
-    $mar = "2' OR mergulho='1";
-} elseif ($userDetails->ilha["mar"] == 6) {
-    $mar = "3' OR mergulho='2' OR mergulho='1";
-} elseif ($userDetails->ilha["mar"] == 7) {
-    $mar = "4' OR mergulho='3' OR mergulho='2' OR mergulho='1";
+} elseif ($mar_atual == 5) {
+    $mar = 2;
+} elseif ($mar_atual == 6) {
+    $mar = 3;
+} else {
+    $mar = 4;
 }
 
 $recompensas = [];
@@ -52,21 +54,21 @@ for ($x = 1; $x <= $quant; $x++) {
 
     if ($rand <= 24) {
         $remedios = MapLoader::filter("comidas", function ($item) use ($mar) {
-            return $item["mergulho"] == $mar;
+            return $item["mergulho"] >= 1 && $item["mergulho"] <= $mar;
         });
         $item = $remedios[array_rand($remedios)];
         $userDetails->add_item($item["cod_comida"], TIPO_ITEM_COMIDA, 1);
 
         $recompensas[] = $item["nome"];
     } elseif ($rand <= 27) {
-        $item = $connection->run("SELECT nome, cod_casco FROM tb_item_navio_casco WHERE mergulho='$mar' ORDER BY RAND() LIMIT 1")->fetch_array();
+        $item = $connection->run("SELECT nome, cod_casco FROM tb_item_navio_casco WHERE mergulho >= 1 AND mergulho <= $mar ORDER BY RAND() LIMIT 1")->fetch_array();
 
         $userDetails->add_item($item["cod_casco"], TIPO_ITEM_CASCO, 1);
 
         $recompensas[] = $item["nome"];
     } elseif ($rand <= 40) {
         $remedios = MapLoader::filter("remedios", function ($remedio) use ($mar) {
-            return $remedio["mergulho"] == $mar;
+            return $remedio["mergulho"] >= 1 && $remedio["mergulho"] <= $mar;
         });
         $item = $remedios[array_rand($remedios)];
 
@@ -79,7 +81,7 @@ for ($x = 1; $x <= $quant; $x++) {
             "ii", array($berries, $userDetails->tripulacao["id"]));
         $recompensas[] = mascara_berries($berries) . " Berries";
     } elseif ($rand <= 99) {
-        $item = $connection->run("SELECT nome, cod_reagent FROM tb_item_reagents WHERE mergulho='$mar' ORDER BY RAND() LIMIT 1")->fetch_array();
+        $item = $connection->run("SELECT nome, cod_reagent FROM tb_item_reagents WHERE mergulho >= 1 AND mergulho <= $mar ORDER BY RAND() LIMIT 1")->fetch_array();
 
         $userDetails->add_item($item["cod_reagent"], TIPO_ITEM_REAGENT, 1);
 
@@ -92,7 +94,7 @@ for ($x = 1; $x <= $quant; $x++) {
 }
 
 
-$connection->run("UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 5) WHERE profissao = ? AND id = ? AND ativo = 1",
+$connection->run("UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 50) WHERE profissao = ? AND id = ? AND ativo = 1",
     "ii", array(PROFISSAO_ARQUEOLOGO, $userDetails->tripulacao["id"]));
 
 if ($userDetails->tripulacao["expedicao"] > atual_segundo()) {

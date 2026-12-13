@@ -33,4 +33,3 @@ $connection->run($query) or die("Nao foi possivel cancelar missao");
 echo ("-Missão abortada");
 exit();
 ?>
-

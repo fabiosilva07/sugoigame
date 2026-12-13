@@ -72,4 +72,3 @@ $connection->run($query) or die("não foi possivel remover o item 3");
 
 echo ":equipamentos&outro=" . $personagem["cod"];
 ?>
-

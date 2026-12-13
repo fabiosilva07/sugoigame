@@ -4,6 +4,11 @@ function cron_reset_diario()
     global $connection;
     global $userDetails;
 
+    // Ajuste local: sem tripulacao (pre-login) nao ha o que resetar.
+    if (! $userDetails->tripulacao) {
+        return;
+    }
+
     $ultimo_reset = $userDetails->tripulacao["ultimo_reset"]
         ? strtotime($userDetails->tripulacao["ultimo_reset"])
         : strtotime("-1 day", time());

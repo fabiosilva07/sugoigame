@@ -134,7 +134,7 @@
                 <li class="list-group-item">
                     <div class="row">
                         <div class="col-md-6">
-                            <? print_r($ilha); ?>
+                            <?php print_r($ilha); ?>
                             <h4>
                                 <?= nome_ilha($ilha["ilha"]); ?> (
                                 <?= nome_mar($ilha["mar"]) ?>)

@@ -33,6 +33,7 @@ function get_super_menu($sess = null)
             return "principal";
         case "campanhaImpelDown":
         case "campanhaEniesLobby":
+        case "campanhaNovoMundo":
             return "campanha";
         case "status":
         case "habilidades":

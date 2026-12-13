@@ -76,4 +76,3 @@ $connection->run($query) or die("não foi possivel depositar o dinheiro");
 echo ("@Dinheiro retirado");
 
 ?>
-

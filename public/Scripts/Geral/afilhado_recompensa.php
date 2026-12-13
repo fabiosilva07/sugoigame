@@ -66,4 +66,3 @@ $connection->run($query) or die("Nao foi possivel remover o afilhado");
 
 echo ("Parabéns!<br>Você pegou sua recompensa por ter recrutado esse jogador!");
 ?>
-

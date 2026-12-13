@@ -96,7 +96,7 @@ if ($receita["lvl"] > $personagem["profissao_lvl"]) {
 	exit();
 }
 
-$xp = $personagem["profissao_xp"] + 2;
+$xp = $personagem["profissao_xp"] + 25;
 if ($xp > $personagem["profissao_xp_max"])
 	$xp = $personagem["profissao_xp_max"];
 
@@ -142,7 +142,7 @@ if ($receita["tipo"] != 14) {
 		'" . $equip["b_2"] . "', '" . $equip["categoria"] . "', '" . $equip["nome"] . "', '" . $equip["descricao"] . "', 
 		'" . $equip["lvl"] . "', '" . $equip["treino_max"] . "', '" . $equip["slot"] . "', '" . $equip["requisito"] . "')";
 	$connection->run($query) or die("Nao foi possivel cadastrar o item");
-	$cod_item = mysql_insert_id();
+	$cod_item = $connection->last_id();
 
 	$query = "INSERT INTO tb_usuario_itens (id, cod_item, tipo_item)
 		VALUES ('" . $usuario["id"] . "', '$cod_item', '14')";
@@ -152,4 +152,3 @@ if ($receita["tipo"] != 14) {
 
 echo ("Novo item criado!");
 ?>
-

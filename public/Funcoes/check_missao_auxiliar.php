@@ -134,5 +134,28 @@ function check_progress_criatura_derrotada()
 function check_progress_in_ilha($ilha)
 {
     global $userDetails;
-    return $userDetails->ilha["ilha"] == $ilha;
+    return ($userDetails->ilha["ilha"] ?? null) == $ilha;
+}
+
+// Ilha ja visitada: esta nela agora ou ja fez missao/derrotou o chefe nela.
+// Usado nos objetivos de viagem da Grand Line para quem ja passou da ilha
+// nao precisar voltar so para coletar o objetivo.
+function check_progress_ilha_visitada($ilha)
+{
+    global $userDetails;
+    global $connection;
+    if (check_progress_in_ilha($ilha)) {
+        return true;
+    }
+    $missoes = $connection->run(
+        "SELECT count(missaoc.cod_missao) AS total
+        FROM tb_missoes_concluidas missaoc
+        INNER JOIN tb_ilha_missoes imissao ON missaoc.cod_missao = imissao.cod_missao AND imissao.ilha = ?
+        WHERE missaoc.id = ?",
+        "ii", array($ilha, $userDetails->tripulacao["id"])
+    )->fetch_array()["total"];
+    if ($missoes > 0) {
+        return true;
+    }
+    return check_progress_chefe_ilha_derrotado($ilha);
 }

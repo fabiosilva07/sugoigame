@@ -58,4 +58,3 @@ if ($cont < $usuario["capacidade_iventario"]) {
 	echo ("#A capacidade do Iventário é de 55 itens apenas.");
 }
 ?>
-

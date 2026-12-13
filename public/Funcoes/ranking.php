@@ -243,4 +243,3 @@ function get_patente_nome($faccao, $battle_level)
         </div>
     <?php endwhile; ?>
 <?php } ?>
-
