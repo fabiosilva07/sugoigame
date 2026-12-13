@@ -913,7 +913,7 @@
           tipo: reagent
         - tipo_item: 15
           cod_item: 202
-          quant: 1
+          quant: 3
           tipo: reagent
       1:
         tripulacao: 34
@@ -1074,288 +1074,388 @@
       recompensas:
         - tipo_item: 15
           cod_item: 147
-          quant: 3
+          quant: 1
           tipo: reagent
       1:
         tripulacao: 37
-        xp: 480
-        berries: 240000
+        xp: 1900
+        berries: 340000
         battle_back: 38
       2:
         tripulacao: 37
-        xp: 490
-        berries: 250000
+        xp: 2000
+        berries: 350000
         battle_back: 38
       3:
         tripulacao: 37
-        xp: 500
-        berries: 260000
+        xp: 2100
+        berries: 360000
         battle_back: 38
+48:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 81
+          quant: 30
+          tipo: reagent
+      1:
+        tripulacao: 31
+        xp: 390
+        berries: 140000
+        battle_back: 15
+      2:
+        tripulacao: 31
+        xp: 400
+        berries: 150000
+        battle_back: 15
+      3:
+        tripulacao: 31
+        xp: 410
+        berries: 160000
+        battle_back: 15
+49:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1200
+        berries: 270000
+        battle_back: 65
+      2:
+        tripulacao: 37
+        xp: 1300
+        berries: 280000
+        battle_back: 65
+      3:
+        tripulacao: 37
+        xp: 1400
+        berries: 290000
+        battle_back: 65
+50:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1300
+        berries: 280000
+        battle_back: 66
+      2:
+        tripulacao: 37
+        xp: 1400
+        berries: 290000
+        battle_back: 66
+      3:
+        tripulacao: 37
+        xp: 1500
+        berries: 300000
+        battle_back: 66
+51:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1400
+        berries: 290000
+        battle_back: 67
+      2:
+        tripulacao: 37
+        xp: 1500
+        berries: 300000
+        battle_back: 67
+      3:
+        tripulacao: 37
+        xp: 1600
+        berries: 310000
+        battle_back: 67
+52:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1500
+        berries: 300000
+        battle_back: 68
+      2:
+        tripulacao: 37
+        xp: 1600
+        berries: 310000
+        battle_back: 68
+      3:
+        tripulacao: 37
+        xp: 1700
+        berries: 320000
+        battle_back: 68
+53:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1600
+        berries: 310000
+        battle_back: 69
+      2:
+        tripulacao: 37
+        xp: 1700
+        berries: 320000
+        battle_back: 69
+      3:
+        tripulacao: 37
+        xp: 1800
+        berries: 330000
+        battle_back: 69
+54:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1700
+        berries: 320000
+        battle_back: 70
+      2:
+        tripulacao: 37
+        xp: 1800
+        berries: 330000
+        battle_back: 70
+      3:
+        tripulacao: 37
+        xp: 1900
+        berries: 340000
+        battle_back: 70
+55:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 155
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 37
+        xp: 1800
+        berries: 330000
+        battle_back: 71
+      2:
+        tripulacao: 37
+        xp: 1900
+        berries: 340000
+        battle_back: 71
+      3:
+        tripulacao: 37
+        xp: 2000
+        berries: 350000
+        battle_back: 71
+56:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 81
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 31
+        xp: 390
+        berries: 140000
+        battle_back: 72
+      2:
+        tripulacao: 31
+        xp: 490
+        berries: 150000
+        battle_back: 72
+      3:
+        tripulacao: 31
+        xp: 590
+        berries: 160000
+        battle_back: 72
+57:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 81
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 31
+        xp: 390
+        berries: 140000
+        battle_back: 73
+      2:
+        tripulacao: 31
+        xp: 490
+        berries: 150000
+        battle_back: 73
+      3:
+        tripulacao: 31
+        xp: 590
+        berries: 160000
+        battle_back: 73
+58:
+  niveis:
+    1:
+      recompensas:
+        - tipo_item: 15
+          cod_item: 81
+          quant: 1
+          tipo: reagent
+      1:
+        tripulacao: 31
+        xp: 390
+        berries: 140000
+        battle_back: 74
+      2:
+        tripulacao: 31
+        xp: 490
+        berries: 150000
+        battle_back: 74
+      3:
+        tripulacao: 31
+        xp: 590
+        berries: 160000
+        battle_back: 74
 101:
   niveis:
     1:
       recompensas:
         - tipo_item: 15
-          cod_item: 134
-          quant: 1
-          tipo: reagent
-        - tipo_item: 15
           cod_item: 165
-          quant: 1
+          quant: 3
           tipo: reagent
       1:
-        tripulacao: 48
-        xp: 480
-        berries: 240000
-        battle_back: 55
+        tripulacao: 34
+        xp: 450
+        berries: 200000
+        battle_back: 56
       2:
-        tripulacao: 48
-        xp: 490
-        berries: 250000
-        battle_back: 55
+        tripulacao: 34
+        xp: 460
+        berries: 210000
+        battle_back: 56
       3:
-        tripulacao: 48
-        xp: 500
-        berries: 260000
-        battle_back: 55
+        tripulacao: 34
+        xp: 470
+        berries: 220000
+        battle_back: 56
     2:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 146
-          quant: 1
-          tipo: reagent
       4:
-        tripulacao: 48
+        tripulacao: 34
         xp: 480
-        berries: 240000
+        berries: 230000
         battle_back: 56
       5:
-        tripulacao: 48
+        tripulacao: 34
         xp: 490
-        berries: 250000
+        berries: 240000
         battle_back: 56
       6:
-        tripulacao: 48
+        tripulacao: 34
         xp: 500
-        berries: 260000
+        berries: 250000
         battle_back: 56
     3:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 144
-          quant: 2
-          tipo: reagent
       7:
-        tripulacao: 48
-        xp: 480
-        berries: 240000
-        battle_back: 57
-      8:
-        tripulacao: 48
-        xp: 490
-        berries: 250000
-        battle_back: 57
-      9:
-        tripulacao: 48
-        xp: 500
+        tripulacao: 34
+        xp: 510
         berries: 260000
-        battle_back: 57
+        battle_back: 56
+      8:
+        tripulacao: 34
+        xp: 520
+        berries: 270000
+        battle_back: 56
+      9:
+        tripulacao: 34
+        xp: 530
+        berries: 280000
+        battle_back: 56
     4:
       recompensas:
         - tipo_item: 15
-          cod_item: 144
+          cod_item: 179
           quant: 2
           tipo: reagent
       10:
-        tripulacao: 48
-        xp: 480
-        berries: 240000
-        battle_back: 58
+        tripulacao: 34
+        xp: 540
+        berries: 290000
+        battle_back: 56
       11:
-        tripulacao: 48
-        xp: 490
-        berries: 250000
-        battle_back: 58
+        tripulacao: 34
+        xp: 550
+        berries: 300000
+        battle_back: 56
       12:
-        tripulacao: 48
-        xp: 500
-        berries: 260000
-        battle_back: 58
+        tripulacao: 34
+        xp: 560
+        berries: 310000
+        battle_back: 56
     5:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 154
-          quant: 1
-          tipo: reagent
-        - tipo_item: 15
-          cod_item: 179
-          quant: 1
-          tipo: reagent
       13:
-        tripulacao: 48
-        xp: 480
-        berries: 240000
-        battle_back: 59
+        tripulacao: 34
+        xp: 570
+        berries: 320000
+        battle_back: 56
       14:
-        tripulacao: 48
-        xp: 490
-        berries: 250000
-        battle_back: 59
+        tripulacao: 34
+        xp: 580
+        berries: 330000
+        battle_back: 56
       15:
-        tripulacao: 48
-        xp: 500
-        berries: 260000
-        battle_back: 59
-    6:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 154
-          quant: 1
-          tipo: reagent
-      16:
-        tripulacao: 48
-        xp: 480
-        berries: 240000
-        battle_back: 60
-      17:
-        tripulacao: 48
-        xp: 490
-        berries: 250000
-        battle_back: 60
-      18:
-        tripulacao: 48
-        xp: 500
-        berries: 260000
-        battle_back: 60
+        tripulacao: 34
+        xp: 590
+        berries: 340000
+        battle_back: 56
 102:
   niveis:
     1:
       recompensas:
         - tipo_item: 15
-          cod_item: 147
-          quant: 1
-          tipo: reagent
-        - tipo_item: 15
           cod_item: 203
-          quant: 1
+          quant: 3
           tipo: reagent
       1:
-        tripulacao: 49
-        xp: 480
-        berries: 240000
-        battle_back: 61
+        tripulacao: 34
+        xp: 450
+        berries: 200000
+        battle_back: 57
       2:
-        tripulacao: 49
-        xp: 490
-        berries: 250000
-        battle_back: 61
+        tripulacao: 34
+        xp: 460
+        berries: 210000
+        battle_back: 57
       3:
-        tripulacao: 49
-        xp: 500
-        berries: 260000
-        battle_back: 61
-    2:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 146
-          quant: 1
-          tipo: reagent
-      4:
-        tripulacao: 49
-        xp: 480
-        berries: 240000
-        battle_back: 12
-      5:
-        tripulacao: 49
-        xp: 490
-        berries: 250000
-        battle_back: 12
-      6:
-        tripulacao: 49
-        xp: 500
-        berries: 260000
-        battle_back: 12
-    3:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 146
-          quant: 1
-          tipo: reagent
-      7:
-        tripulacao: 49
-        xp: 480
-        berries: 240000
-        battle_back: 49
-      8:
-        tripulacao: 49
-        xp: 490
-        berries: 250000
-        battle_back: 49
-      9:
-        tripulacao: 49
-        xp: 500
-        berries: 260000
-        battle_back: 49
-    4:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 146
-          quant: 1
-          tipo: reagent
-      10:
-        tripulacao: 49
-        xp: 480
-        berries: 240000
-        battle_back: 62
-      11:
-        tripulacao: 49
-        xp: 490
-        berries: 250000
-        battle_back: 62
-      12:
-        tripulacao: 49
-        xp: 500
-        berries: 260000
-        battle_back: 62
-    5:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 146
-          quant: 1
-          tipo: reagent
-      13:
-        tripulacao: 49
-        xp: 480
-        berries: 240000
-        battle_back: 63
-      14:
-        tripulacao: 49
-        xp: 490
-        berries: 250000
-        battle_back: 63
-      15:
-        tripulacao: 49
-        xp: 500
-        berries: 260000
-        battle_back: 63
-    6:
-      recompensas:
-        - tipo_item: 15
-          cod_item: 147
-          quant: 1
-          tipo: reagent
-      16:
-        tripulacao: 49
-        xp: 480
-        berries: 240000
-        battle_back: 64
-      17:
-        tripulacao: 49
-        xp: 490
-        berries: 250000
-        battle_back: 64
-      18:
-        tripulacao: 49
-        xp: 500
-        berries: 260000
-        battle_back: 64
+        tripulacao: 34
+        xp: 470
+        berries: 220000
+        battle_back: 57

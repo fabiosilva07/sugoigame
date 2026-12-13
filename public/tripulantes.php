@@ -6,7 +6,7 @@
             <tr>
             <?php endif; ?>
             <td class="tripulante_quadro_td">
-                <div id="tripulante_quadro_<? echo $pers["cod"] ?>" onclick="setQueryParam('cod','<?= $pers["cod"]; ?>');"
+                <div id="tripulante_quadro_<?php echo $pers["cod"] ?>" onclick="setQueryParam('cod','<?= $pers["cod"]; ?>');"
                     data-cod="<?= $pers["cod"]; ?>" href="./?ses=status&cod=<?= $pers["cod"]; ?>"
                     class="tripulante_quadro <?= $sessao == "status" ? "" : "link_content" ?> <?= $userDetails->tripulacao["faccao"] == FACCAO_MARINHA ? "marine" : "pirate" ?>">
                     <?php $userDetails->render_alert("status." . $pers["cod"], "pull-right"); ?>

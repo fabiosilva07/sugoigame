@@ -34,4 +34,3 @@ if (! isset($_POST["senha_nova"]) or empty($_POST["senha_nova"])) {
     echo ("Informações alteradas!");
 }
 ?>
-

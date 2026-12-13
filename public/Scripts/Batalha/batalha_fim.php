@@ -130,6 +130,8 @@ if ($userDetails->combate_pve) {
 
         atualiza_incursao();
 
+        atualiza_bot_rival();
+
         atualiza_missao();
     }
 
@@ -141,6 +143,8 @@ if ($userDetails->combate_pve) {
 if ($venceu) {
     if ($userDetails->combate_pve && isset ($rdm['haki'])) {
         echo ("%haki");
+    } elseif ($userDetails->combate_bot && ! empty($userDetails->combate_bot["bot_tripulacao_id"])) {
+        echo ("%bots");
     } elseif ($userDetails->combate_bot && $userDetails->combate_bot["incursao"]) {
         echo ("%incursao");
     } elseif ($userDetails->combate_bot && $userDetails->combate_bot["disputa_ilha"]) {

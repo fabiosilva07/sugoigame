@@ -102,4 +102,3 @@ if ($cont != 0) {
 	echo ("#Você não tem este item no iventário");
 }
 ?>
-

@@ -232,11 +232,11 @@
                         XP:<?= $userDetails->ally["xp"] . "/" . $userDetails->ally["xp_max"] ?>
                     </div>
                 </div>
-                <? if ($userDetails->ally["xp"] >= $userDetails->ally["xp_max"] AND $userDetails->ally["lvl"] < 10) : ?>
+                <?php if ($userDetails->ally["xp"] >= $userDetails->ally["xp_max"] AND $userDetails->ally["lvl"] < 10) : ?>
                     <button href='link_Alianca/alianca_evoluir.php' class="link_send btn btn-success">
                         Evoluir
                     </button>
-                <? endif; ?>
+                <?php endif; ?>
             </div>
             <div><strong>Nível:</strong> <?= $userDetails->ally["lvl"] ?> </div>
             <div><strong>Reputação:</strong> <?= $userDetails->ally["score"] ?> </div>
@@ -377,5 +377,5 @@ WHERE allymemb.cod_alianca = ?", "i", $userDetails->ally["cod_alianca"]); ?>
                 <button class="btn btn-primary" type="submit">Salvar permissões</button>
             </form>
         </div>
-    <? endif; ?>
+    <?php endif; ?>
 </div>

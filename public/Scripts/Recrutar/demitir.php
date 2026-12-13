@@ -45,4 +45,3 @@ $connection->run($query) or die("Nao foi possivel demitir o persoangem");
 echo ("Tripulante expulso!");
 exit();
 ?>
-

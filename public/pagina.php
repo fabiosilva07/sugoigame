@@ -118,4 +118,3 @@ $facebook_url = "https://www.facebook.com/dialog/oauth?client_id=444646756906612
         </style>
     <?php endif; ?>
 <?php endif; ?>
-

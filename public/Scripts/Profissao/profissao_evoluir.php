@@ -80,4 +80,3 @@ $connection->run($query) or die("nao foi possivel iniciar o treinamento");
 echo ("@Profissão evoluída!");
 exit();
 ?>
-

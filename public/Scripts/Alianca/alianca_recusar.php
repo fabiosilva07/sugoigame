@@ -23,4 +23,3 @@ $connection->run($query) or die("nao foi possivel cancelar o convite");
 
 header("location:../../?ses=aliancaCriar");
 ?>
-

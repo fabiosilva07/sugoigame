@@ -55,7 +55,7 @@ for ($x = 1; $x <= $quant; $x++) {
     $recompensas[] = $item["nome"];
 }
 
-$connection->run("UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 5) WHERE profissao = ? AND id = ? AND ativo = 1",
+$connection->run("UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 25) WHERE profissao = ? AND id = ? AND ativo = 1",
     "ii", array(PROFISSAO_CARPINTEIRO, $userDetails->tripulacao["id"]));
 
 if ($userDetails->tripulacao["madeira"] > atual_segundo()) {

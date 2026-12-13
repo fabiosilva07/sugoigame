@@ -86,4 +86,3 @@ $connection->run($query) or die("Erro ao efetuar criacao");
 
 header("location:../../?ses=alianca");
 ?>
-

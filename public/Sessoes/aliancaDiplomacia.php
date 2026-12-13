@@ -59,14 +59,14 @@
                     class="link_send btn btn-success">
                     Aceitar
                 </button>
-            <? } ?>
+            <?php } ?>
             <?php
             $query = "SELECT * FROM tb_alianca_guerra_pedidos WHERE cod_alianca='" . $usuario["alianca"]["cod_alianca"] . "'";
             $result = $connection->run($query);
             if ($result->count() != 0) { ?>
                 <br><br>
                 <h4>Desafios enviados:</h4><br>
-            <? }
+            <?php }
             while ($pedido = $result->fetch_array()) {
                 $query2 = "SELECT * FROM tb_alianca WHERE cod_alianca='" . $pedido["convidado"] . "'";
                 $result2 = $connection->run($query2);
@@ -134,18 +134,18 @@
         </font><br>
         <br>
         <b>Tempo restante:</b><br>
-        <? if ($inimigo["fim"] >= atual_segundo()) { ?>
+        <?php if ($inimigo["fim"] >= atual_segundo()) { ?>
             <span id="guerra_tempo_min">
-                <? echo transforma_tempo_min($inimigo["fim"] - atual_segundo()); ?>
+                <?php echo transforma_tempo_min($inimigo["fim"] - atual_segundo()); ?>
             </span>
             <span id="guerra_tempo_sec" style="display: none;">
-                <? echo $inimigo["fim"] - atual_segundo(); ?>
+                <?php echo $inimigo["fim"] - atual_segundo(); ?>
             </span>
-        <? } else if (substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
+        <?php } else if (substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
                 <button href='link_Alianca/alianca_guerra_finalizar.php' class="link_send btn btn-primary">
                     Finalizar
                 </button>
-        <? } ?>
+        <?php } ?>
         <br><br>
         <b>Condições de vitória:</b><br>
         <?php echo $inimigo["vitoria"] . " vitórias" ?><br><br>
@@ -161,21 +161,21 @@
         }
         ?> vitórias<br><br>
         <br>
-        <? if ($inimigo["pts"] >= $inimigo["vitoria"] and substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
+        <?php if ($inimigo["pts"] >= $inimigo["vitoria"] and substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
             Você ganhou essa Guerra!<br><br>
-            <? if (substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
+            <?php if (substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
                 <button href='link_Alianca/alianca_guerra_finalizar.php' class="link_send btn btn-success">
                     Pegar Recompensa
                 </button>
-            <? } ?>
-        <? } else if ($inimigo_info2["pts"] >= $inimigo["vitoria"]) { ?>
+            <?php } ?>
+        <?php } else if ($inimigo_info2["pts"] >= $inimigo["vitoria"]) { ?>
                 Você perdeu essa Guerra!<br><br>
-            <? if (substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
+            <?php if (substr($usuario["alianca"][$permicao["autoridade"]], 5, 1) == 1) { ?>
                     <button href='link_Alianca/alianca_guerra_finalizar.php' class="link_send btn btn-primary">
                         Finalizar
                     </button>
-            <? } ?>
-        <? } else { ?>
+            <?php } ?>
+        <?php } else { ?>
                 <b>Recompensas:</b><br>
             <?php echo ($inimigo["vitoria"] / 5) * 50 ?> pts de Reputação para
             <?php if ($usuario["faccao"] == 0)
@@ -190,7 +190,7 @@
                 echo "aliança" ?>.
                     <br>
             <?php echo $inimigo["vitoria"] * 5 ?> pts de Cooperação para cada jogador que participar.<br><br>
-        <? } ?>
-    <? } ?>
+        <?php } ?>
+    <?php } ?>
 </div>
 </div>

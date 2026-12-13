@@ -17,7 +17,8 @@ $missoes_disponiveis = $connection->run(
     WHERE ilhamis.ilha = ? AND (mis.faccao = '3' OR mis.faccao = ?) AND conc.cod_missao IS NULL
     GROUP BY mis.cod_missao
     ORDER BY mis.requisito_lvl",
-    "iii", array($userDetails->tripulacao["id"], $userDetails->ilha["ilha"], $userDetails->tripulacao["faccao"]))->fetch_array()["total"];
+    "iii", array($userDetails->tripulacao["id"], $userDetails->ilha["ilha"], $userDetails->tripulacao["faccao"]))->fetch_array();
+$missoes_disponiveis = $missoes_disponiveis ? $missoes_disponiveis["total"] : 0;
 
 if ($missoes_disponiveis) {
     $protector->exit_error("Você ainda não completou todas as missões dessa ilha");

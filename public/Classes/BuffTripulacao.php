@@ -24,6 +24,13 @@ class BuffTripulacao {
 		$this->userDetails = $userDetails;
 		$this->connection = $connection;
 		$this->buffs_spec = DataLoader::load("buffs_tripulacao");
+		$this->buffs_ativos = array();
+
+		// Ajuste local: sem tripulacao (pre-login) nao ha buffs; evita
+		// warnings de acesso em false a cada requisicao.
+		if (! $this->userDetails->tripulacao) {
+			return;
+		}
 
 		$this->_expira_buffs();
 

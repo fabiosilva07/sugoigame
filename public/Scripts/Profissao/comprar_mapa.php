@@ -39,10 +39,10 @@ if (! $mapa and $cont < $usuario["capacidade_iventario"]) {
     $berries = $usuario["berries"] - 2000;
 
     $query = "UPDATE tb_usuarios SET berries='$berries' WHERE id='" . $usuario["id"] . "'";
-    $connection->run($query) or die("#001 - " . mysql_error());
+    $connection->run($query) or die("#001 - erro ao comprar o mapa");
 
     $query = "INSERT INTO tb_item_mapa (id) VALUES ('" . $usuario["id"] . "')";
-    $connection->run($query) or die("#003 - " . mysql_error());
+    $connection->run($query) or die("#003 - erro ao comprar o mapa");
 
     $query = "SELECT * FROM tb_item_mapa WHERE id='" . $usuario["id"] . "'";
     $result = $connection->run($query);
@@ -51,7 +51,7 @@ if (! $mapa and $cont < $usuario["capacidade_iventario"]) {
 
     $query = "INSERT INTO tb_usuario_itens (id, cod_item, tipo_item, quant) 
         VALUES ('" . $usuario["id"] . "', '$cod_mapa', '2', '1')";
-    $connection->run($query) or die("#003 - " . mysql_error());
+    $connection->run($query) or die("#003 - erro ao comprar o mapa");
 
 
     echo ("Mapa comprado!");
@@ -60,4 +60,3 @@ if (! $mapa and $cont < $usuario["capacidade_iventario"]) {
     echo ("#Você já tem um mapa.");
 }
 ?>
-

@@ -560,4 +560,3 @@ function aprende_habilidade_random($pers, $cod_skill, $tipo_skill)
         <?php endfor; ?>
     </span>
 <?php } ?>
-

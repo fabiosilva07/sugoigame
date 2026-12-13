@@ -24,7 +24,7 @@ if ($result->count() != 0)
         font-size: 14px;
     }
 </style>
-<div class="mini_selected" style="background: url('Imagens/<? echo $personagem["faccao"] ?>/Conteudo/back.jpg'); border: 1px solid #<? if ($personagem["faccao"] == 1)
+<div class="mini_selected" style="background: url('Imagens/<?php echo $personagem["faccao"] ?>/Conteudo/back.jpg'); border: 1px solid #<?php if ($personagem["faccao"] == 1)
        echo "9d6f31";
    else
        echo "50816b"; ?>;">

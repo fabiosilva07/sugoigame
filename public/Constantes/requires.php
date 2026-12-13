@@ -1,6 +1,11 @@
 <?php
-$env = 'dev';
-if ($_SERVER['HTTP_HOST'] != "localhost") {
+// Ajuste local: aceitar localhost com porta, 127.0.0.1 e CLI como dev.
+// Original exigia HTTP_HOST exatamente "localhost", então localhost:8000
+// caía no configs.prod.php inexistente. Ver AJUSTES-LOCAIS.md.
+$env = getenv('SUGOI_ENV') ?: 'dev';
+$host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+$host = preg_replace('/:\d+$/', '', $host);
+if (!getenv('SUGOI_ENV') && !in_array($host, ['localhost', '127.0.0.1'], true)) {
     $env = 'prod';
 }
 

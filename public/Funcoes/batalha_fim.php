@@ -323,6 +323,36 @@ function atualiza_disputa_ilha()
     }
 }
 
+function atualiza_bot_rival()
+{
+    global $userDetails;
+    global $connection;
+
+    // Mundo vivo: recompensa por derrotar uma tripulacao controlada pela maquina.
+    if (empty($userDetails->combate_bot["bot_tripulacao_id"])) {
+        return;
+    }
+    $bot_id = (int) $userDetails->combate_bot["bot_tripulacao_id"];
+    $bot = $connection->run("SELECT * FROM tb_usuarios WHERE id = ? AND is_bot = 1", "i", array($bot_id))->fetch_array();
+    if (! $bot) {
+        return;
+    }
+    $capitao = $connection->run("SELECT lvl FROM tb_personagens WHERE cod = ?", "i", array($bot["cod_personagem"]))->fetch_array();
+    $lvl = $capitao ? (int) $capitao["lvl"] : 5;
+    $saque = min((int) floor($bot["berries"] * 0.1), 5000 * $lvl);
+    $reputacao = 1;
+
+    $connection->run("UPDATE tb_usuarios SET berries = berries - ?, derrotas = derrotas + 1 WHERE id = ?",
+        "ii", array($saque, $bot_id));
+    $connection->run("UPDATE tb_usuarios SET berries = berries + ?, reputacao = reputacao + ?,
+        reputacao_mensal = reputacao_mensal + ?, vitorias = vitorias + 1 WHERE id = ?",
+        "iiii", array($saque, $reputacao, $reputacao, $userDetails->tripulacao["id"]));
+    $userDetails->xp_for_all(100 * $lvl);
+    $connection->run("INSERT INTO tb_news_coo (msg) VALUE (?)", "s", array(
+        $userDetails->tripulacao["tripulacao"] . " derrotou a tripulação rival " . $bot["tripulacao"] . "!"
+    ));
+}
+
 function atualiza_incursao()
 {
     global $userDetails;

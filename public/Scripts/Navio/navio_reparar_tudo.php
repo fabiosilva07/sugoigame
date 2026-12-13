@@ -57,4 +57,3 @@ if ($usuario["navio_hp"] < $usuario["navio_hp_max"] and $carpok and $usuario["na
     echo ("#voce nao cumpre os requisitos necessários para concertar o navio.");
 }
 ?>
-

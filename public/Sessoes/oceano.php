@@ -1210,7 +1210,7 @@
                     realY = MAX_Y + y + 1;
                 }
 
-                loader.image('mapa_' + x + '_' + y, 'Imagens/Mapa/Mapa_Mundi/' + realX + '_' + realY + '.jpg');
+                loader.image('mapa_' + x + '_' + y, 'Imagens/Mapa/Mapa_Mundi/' + realX + '_' + realY + '.jpg?v=20261213b');
                 loader.onLoadComplete.add(function () {
                     this.visibleMaps[x + '_' + y] = game.add.sprite(x * 800, y * 800, 'mapa_' + x + '_' + y);
                     game.world.sendToBack(this.visibleMaps[x + '_' + y]);

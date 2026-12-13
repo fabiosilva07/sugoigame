@@ -36,7 +36,7 @@ if ($result->count() == 0) {
 $personagem = $result->fetch_array();
 
 if ($personagem["respawn_tipo"] == 1) {
-    $connection->run("UPDATE tb_personagens SET profissao_xp = profissao_xp + 1 WHERE profissao = ? AND profissao_xp < profissao_xp_max AND id = ? AND ativo = 1", "ii", [
+    $connection->run("UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 10) WHERE profissao = ? AND profissao_xp < profissao_xp_max AND id = ? AND ativo = 1", "ii", [
         PROFISSAO_MEDICO,
         $userDetails->tripulacao["id"]
     ]);

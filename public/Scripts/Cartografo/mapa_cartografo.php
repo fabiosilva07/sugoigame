@@ -72,6 +72,26 @@ $visivel = $mapa["desenho"] ? json_decode($mapa["desenho"], true) : [];
 $ilhas = $connection->run("SELECT * FROM tb_mapa WHERE x >= ? AND x <= ? AND y >= ? AND y <= ?",
     "iiii", array($xmin, $xmax, $ymin, $ymax))->fetch_all_array();
 
+// Ilhas ja visitadas constam no mapa mesmo sem desenho na area:
+// quem ja esteve na ilha sabe onde ela fica. Visitada = missao
+// concluida nela, chefe derrotado ou estar nela agora.
+$visitadas = array();
+$visitadas_rows = $connection->run(
+    "SELECT DISTINCT imissao.ilha AS ilha
+     FROM tb_missoes_concluidas missaoc
+     INNER JOIN tb_ilha_missoes imissao ON missaoc.cod_missao = imissao.cod_missao
+     WHERE missaoc.id = ?
+     UNION
+     SELECT ilha_derrotado AS ilha FROM tb_missoes_chefe_ilha WHERE tripulacao_id = ?",
+    "ii", array($userDetails->tripulacao["id"], $userDetails->tripulacao["id"])
+)->fetch_all_array();
+foreach ($visitadas_rows as $row) {
+    $visitadas[$row["ilha"]] = true;
+}
+if (! empty($userDetails->ilha["ilha"])) {
+    $visitadas[$userDetails->ilha["ilha"]] = true;
+}
+
 $rdm_data = DataLoader::load("rdm");
 
 $rdms = $connection->run("SELECT * FROM tb_mapa_rdm WHERE x >= ? AND x <= ? AND y >= ? AND y <= ? AND visivel_cartografo = 1",
@@ -107,7 +127,7 @@ $tesouros = $connection->run("SELECT * FROM tb_usuario_itens ui INNER JOIN tb_it
     <?php endif; ?>
 
     <?php foreach ($ilhas as $ilha): ?>
-        <?php if (isset($visivel[$ilha["x"]]) && isset($visivel[$ilha["x"]][$ilha["y"]])): ?>
+        <?php if ((isset($visivel[$ilha["x"]]) && isset($visivel[$ilha["x"]][$ilha["y"]])) || isset($visitadas[$ilha["ilha"]])): ?>
         <img src="Imagens/Mapa/Mapa_Cartografo/mostra_3.png"
              class="map-indicator" data-toggle="tooltip" title="<?= nome_ilha($ilha["ilha"]) ?>"
              style="top: <?= ($ilha["y"] - $ymin - 1) * 5; ?>px; left: <?= ($ilha["x"] - $xmin - 1) * 5; ?>px;"/>

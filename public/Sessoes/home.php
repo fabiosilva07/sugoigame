@@ -259,7 +259,7 @@ function render_maior_do_mundo($tipo)
              LEFT JOIN tb_noticia_lida l ON l.noticia_id = n.cod_noticia AND l.tripulacao_id = ?
              ORDER BY n.criacao DESC
              LIMIT ?, ?",
-                "iii", array($userDetails->tripulacao["id"], ($pagina - 1) * $topicos_por_pagina, $topicos_por_pagina)
+                "iii", array($userDetails->tripulacao["id"] ?? 0, ($pagina - 1) * $topicos_por_pagina, $topicos_por_pagina)
             ); ?>
             <div class="list-group">
                 <?php while ($noticia = $topicos->fetch_array()) : ?>
@@ -338,10 +338,10 @@ function render_maior_do_mundo($tipo)
 
     <div class="row">
         <div class="col-xs-12 col-sm-6 col-md-6">
-            <?php render_painel_yonkou($yonkou[0], $yonkou[1], $yonkou[2], $yonkou[3]); ?>
+            <?php render_painel_yonkou($yonkou[0] ?? 0, $yonkou[1] ?? 0, $yonkou[2] ?? 0, $yonkou[3] ?? 0); ?>
         </div>
         <div class="col-xs-12 col-sm-6 col-md-6">
-            <?php render_painel_almirante($almirante[0], $almirante[1], $almirante[2], $almirante[3]); ?>
+            <?php render_painel_almirante($almirante[0] ?? 0, $almirante[1] ?? 0, $almirante[2] ?? 0, $almirante[3] ?? 0); ?>
         </div>
     </div>
 

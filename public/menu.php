@@ -57,7 +57,7 @@ function super_menu_can_be_active($menu)
 ?>
 
 <?php include "Includes/Components/Header/missoes_auxiliares.php"; ?>
-<?php include "Includes/Components/Header/torneio_poneglyph.php"; ?>
+<?php /* Torneio do Poneglyph removido */ ?>
 
 <div id="vertical-menu">
     <div class="panel border-none">
@@ -70,6 +70,7 @@ function super_menu_can_be_active($menu)
                     <?= menu_link("akumaBook", "Akuma Book", "fa fa-book", "Veja quais foram as Akuma no Mi já encontradas") ?>
                     <?= menu_link("hall", "Hall da fama", "fa fa-trophy", "Veja quais foram os melhores jogadores de eras passadas") ?>
                     <?= menu_link("ranking", "Ranking", "fa fa-trophy", "") ?>
+                    <?= menu_link("bots", "Tripulações Rivais", "fa fa-users", "Tripulações controladas pela máquina disputando o mar com você.") ?>
                     <?= menu_link("conta", "Minha Conta", "fa fa-address-card", "") ?>
                     <!-- <?= menu_link("calculadoras", "Calculadoras", "fa fa-calculator", "") ?> -->
                     <?= menu_link("#", "Destravar Tripulação", "fa fa-cogs", "Corrigir bugs que podem ter travado sua conta.", "", "", "unstuck-acc") ?>
@@ -80,7 +81,7 @@ function super_menu_can_be_active($menu)
                 </ul>
             </div>
             <?php if (! $userDetails->combate_pvp && ! $userDetails->combate_pve && ! $userDetails->combate_bot) : ?>
-                <?php if ($userDetails->tripulacao["campanha_impel_down"] || $userDetails->tripulacao["campanha_enies_lobby"]) : ?>
+                <?php if ($userDetails->tripulacao["campanha_impel_down"] || $userDetails->tripulacao["campanha_enies_lobby"] || ! empty($userDetails->tripulacao["campanha_novo_mundo"])) : ?>
                     <?= super_menu_link("campanhaImpelDown", "menu-campanha", "Campanhas", "campanha", "campanha") ?>
                     <div id="menu-campanha" class="collapse <?= super_menu_in_out("campanha") ?>">
                         <ul class="vertical-nav nav navbar-nav">
@@ -89,6 +90,9 @@ function super_menu_can_be_active($menu)
                             <?php endif; ?>
                             <?php if ($userDetails->tripulacao["campanha_enies_lobby"]) : ?>
                                 <?= menu_link("campanhaEniesLobby", "Enies Lobby", "fa fa-book", "") ?>
+                            <?php endif; ?>
+                            <?php if (! empty($userDetails->tripulacao["campanha_novo_mundo"])) : ?>
+                                <?= menu_link("campanhaNovoMundo", "Novo Mundo", "fa fa-book", "") ?>
                             <?php endif; ?>
                         </ul>
                     </div>
@@ -239,12 +243,12 @@ function super_menu_can_be_active($menu)
             <div id="menu-events" class="collapse <?= super_menu_in_out("eventos") ?>">
                 <ul class="vertical-nav nav navbar-nav">
                     <?= menu_link("lojaEvento", "Loja de Eventos", "fa fa-certificate", ""); ?>
-                    <?/*= menu_link("eventoAnoNovo", "Evento de Ano Novo", "fa fa-bolt", ""); */ ?>
-                    <?/*= menu_link("eventoNatal", "Evento de Natal", "fa fa-bolt", "");*/ ?>
-                    <?/*= menu_link("eventoHalloween", "Semana do Terror", "fa fa-bolt", ""); */ ?>
-                    <?/*= menu_link("eventoCriancas", "Semana das Crianças", "fa fa-bolt", ""); */ ?>
-                    <?/*= menu_link("eventoIndependencia", "Evento da Independência", "fa fa-bolt", ""); */ ?>
-                    <?/*= menu_link("eventoDiaPais", "Dia dos Pais", "fa fa-bolt", ""); */ ?>
+                    <?php /* menu_link("eventoAnoNovo", "Evento de Ano Novo", "fa fa-bolt", ""); */ ?>
+                    <?php /* menu_link("eventoNatal", "Evento de Natal", "fa fa-bolt", "");*/ ?>
+                    <?php /* menu_link("eventoHalloween", "Semana do Terror", "fa fa-bolt", ""); */ ?>
+                    <?php /* menu_link("eventoCriancas", "Semana das Crianças", "fa fa-bolt", ""); */ ?>
+                    <?php /* menu_link("eventoIndependencia", "Evento da Independência", "fa fa-bolt", ""); */ ?>
+                    <?php /* menu_link("eventoDiaPais", "Dia dos Pais", "fa fa-bolt", ""); */ ?>
 
                     <?php $evento_periodico_ativo = get_value_varchar_variavel_global(VARIAVEL_EVENTO_PERIODICO_ATIVO); ?>
                     <?php if ($evento_periodico_ativo == "eventoLadroesTesouro") : ?>
@@ -308,7 +312,7 @@ FROM tb_forum_categoria c ",
             </ul>
         </div>
 
-        <?php if ($userDetails->tripulacao['adm'] > 0) : ?>
+        <?php if (($userDetails->tripulacao['adm'] ?? 0) > 0) : ?>
             <?= super_menu_link("admin", "menu-admin", "Administração", "admin", "admin") ?>
             <div id="menu-admin" class="collapse <?= super_menu_in_out("admin") ?>">
                 <ul class="vertical-nav nav navbar-nav">

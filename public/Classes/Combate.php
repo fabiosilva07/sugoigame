@@ -423,7 +423,7 @@ class Combate
                     $alvo["def"] = ceil($alvo["def"] * 0.5);
                 } else {
                     $this->connection->run("INSERT INTO tb_combate_special_effect (combate_id, tripulacao_id, personagem_id, special_effect, duracao, vontade) VALUE (?,?,?,?,?,?)",
-                        "iiiiii", [$this->userDetails->combate_pvp["combate"], $alvo["id"], $alvo["cod"], intval($habilidade["special_effect"]), duracao_special_effect($habilidade["special_effect"]), $habilidade["consumo"]]);
+                        "iiiiii", [($this->userDetails->combate_pvp["combate"] ?? 0), $alvo["id"], $alvo["cod"], intval($habilidade["special_effect"]), duracao_special_effect($habilidade["special_effect"]), $habilidade["consumo"]]);
                 }
             }
         }
@@ -1131,7 +1131,7 @@ class Combate
             || $tipo_skil == 10
         ) {
             $this->connection->run(
-                "UPDATE tb_personagens SET profissao_xp = profissao_xp + 1
+                "UPDATE tb_personagens SET profissao_xp = LEAST(profissao_xp_max, profissao_xp + 5)
 				WHERE profissao_xp < profissao_xp_max AND cod = ?",
                 "i", $personagem["cod"]
             );

@@ -108,7 +108,7 @@ for ($x = 0; $x < sizeof($personagem); $x++) {
         and $personagem[$x]["profissao_lvl"] == $item_info["requisito_lvl"]
         and $personagem[$x]["profissao_xp"] < $personagem[$x]["profissao_xp_max"]
     ) {
-        $xp = $personagem[$x]["profissao_xp"] + 1;
+        $xp = min($personagem[$x]["profissao_xp_max"], $personagem[$x]["profissao_xp"] + 25);
         $query = "UPDATE tb_personagens SET profissao_xp='$xp' WHERE id='" . $usuario["id"] . "' AND cod='" . $personagem[$x]["cod"] . "'";
         $connection->run($query) or die("Nao foi possivel evoluir profissao");
     }
@@ -117,4 +117,3 @@ for ($x = 0; $x < sizeof($personagem); $x++) {
 echo ("-Iten instalado!");
 
 ?>
-

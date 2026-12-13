@@ -91,10 +91,11 @@ for ($classe = 1; $classe <= 3; $classe++) {
 <?php else : ?>
     <?php $pode_aprender_func = function ($pers, $skill) {
         global $userDetails;
-        return $pers["lvl"] >= $skill["requisito_lvl"]
-            && $pers[nome_atributo_tabela($skill["requisito_atr_1"])] >= $skill["requisito_atr_1_qnt"]
-            && $userDetails->tripulacao["berries"] >= $skill["requisito_berries"]
-            && $pers["classe"] == $skill["requisito_classe"];
+        return $pers["lvl"] >= ($skill["requisito_lvl"] ?? 0)
+            && (! ($skill["requisito_atr_1"] ?? null)
+                || ($pers[nome_atributo_tabela($skill["requisito_atr_1"])] ?? 0) >= ($skill["requisito_atr_1_qnt"] ?? 0))
+            && $userDetails->tripulacao["berries"] >= ($skill["requisito_berries"] ?? 0)
+            && $pers["classe"] == ($skill["requisito_classe"] ?? $pers["classe"]);
     }; ?>
     <?php render_habilidades_classe_tab($skills_classe[$pers["classe"]], $pers, "Academia/aprender_skil.php", $pode_aprender_func) ?>
     <p>
@@ -107,4 +108,3 @@ for ($classe = 1; $classe <= 3; $classe++) {
     </p>
 <?php endif; ?>
 <?php render_personagem_panel_bottom() ?>
-

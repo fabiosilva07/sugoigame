@@ -57,7 +57,7 @@ if ($cont != 0) {
     $connection->run($query) or die("Nao foi possivel criar o item");
 }
 if ($personagem["profissao_xp"] < $personagem["profissao_xp_max"] and $personagem["profissao_lvl"] == $item["requisito_lvl"]) {
-    $xp = $personagem["profissao_xp"] + $quant_faz;
+    $xp = $personagem["profissao_xp"] + ($quant_faz * 10);
     if ($xp > $personagem["profissao_xp_max"])
         $xp = $personagem["profissao_xp_max"];
     $query = "UPDATE tb_personagens SET profissao_xp='$xp' WHERE id='" . $usuario["id"] . "' AND cod='" . $personagem["cod"] . "'";

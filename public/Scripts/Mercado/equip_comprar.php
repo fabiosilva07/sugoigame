@@ -58,7 +58,7 @@ if ($conect) {
 					'" . $item_info["lvl"] . "', '" . $item_info["treino_max"] . "', '" . $item_info["slot"] . "', '" . $item_info["requisito"] . "')";
                 $connection->run($query) or die("Nao foi possivel criar o equipamento");
 
-                $cod_item = mysql_insert_id();
+                $cod_item = $connection->last_id();
 
                 $query = "INSERT INTO tb_usuario_itens (id, cod_item, tipo_item)  
 					VALUES ('" . $usuario["id"] . "', '$cod_item', '14')";
@@ -87,4 +87,3 @@ if ($conect) {
     echo ("#Você precisa estar logado para executar essa ação.");
 }
 ?>
-

@@ -159,4 +159,62 @@
             </div>
         </div>
     </div>
+
+    <?php
+    // Travessia Grand Line <-> Novo Mundo (Sabaody/Mariejois e volta).
+    $travessia = null;
+    $travessia_bloqueada = null;
+    $eh_pirata = $userDetails->tripulacao["faccao"] == FACCAO_PIRATA;
+    if (($userDetails->ilha["ilha"] == 42 || $userDetails->ilha["ilha"] == 49) && ! $eh_pirata) {
+        $travessia_bloqueada = "O revestimento de Sabaody é a rota dos piratas. A Marinha atravessa para o Novo Mundo pela passagem oficial de Mariejois.";
+    } elseif (($userDetails->ilha["ilha"] == 43 || $userDetails->ilha["ilha"] == 44) && $eh_pirata) {
+        $travessia_bloqueada = "A passagem sobre a Red Line é exclusiva da Marinha: pirata não passa pela terra dos nobres. A sua rota para o Novo Mundo é por Sabaody, com o navio revestido.";
+    } elseif ($userDetails->ilha["ilha"] == 42) {
+        $travessia = array("Revestir o navio e mergulhar para o Novo Mundo",
+            "O revestimento permite mergulhar até a Ilha dos Homens-Peixe, 10 mil metros abaixo de Sabaody, e emergir já no Novo Mundo.", 50000);
+    } elseif ($userDetails->ilha["ilha"] == 49) {
+        $travessia = array("Revestir o navio e subir para Sabaody",
+            "O revestimento permite subir de volta à superfície, emergindo em Sabaody, na Grand Line.", 50000);
+    } elseif ($userDetails->ilha["ilha"] == 43) {
+        $travessia = array("Passagem oficial sobre a Red Line para o Novo Mundo",
+            "A rota oficial dos nobres e da Marinha: o navio é içado sobre a Red Line e lançado no Novo Mundo, perto de Punk Hazard.", 200000);
+    } elseif ($userDetails->ilha["ilha"] == 44) {
+        $travessia = array("Passagem oficial sobre a Red Line para Mariejois",
+            "A rota oficial de volta: o navio é içado sobre a Red Line e lançado na Grand Line, em Mariejois.", 200000);
+    }
+    ?>
+    <?php if ($travessia_bloqueada) : ?>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="list-group-item">
+                    <h4>Travessia para o Novo Mundo</h4>
+                    <p><?= $travessia_bloqueada ?></p>
+                </div>
+            </div>
+        </div>
+    <?php elseif ($travessia) : ?>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="list-group-item">
+                    <h4><?= $travessia[0] ?></h4>
+                    <p><?= $travessia[1] ?></p>
+                    <div>
+                        <img src="Imagens/Icones/Berries.png" />
+                        <?= mascara_berries($travessia[2]) ?>
+                    </div>
+                    <?php if ($userDetails->tripulacao["berries"] >= $travessia[2]) : ?>
+                        <button href="Navio/travessia_novo_mundo.php"
+                                class="link_confirm btn btn-success"
+                                data-question="Deseja fazer a travessia por <?= mascara_berries($travessia[2]) ?> berries?">
+                            Fazer a travessia
+                        </button>
+                    <?php else : ?>
+                        <button class="btn btn-danger btn-disabled" disabled>
+                            Berries insuficientes
+                        </button>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    <?php endif; ?>
 </div>

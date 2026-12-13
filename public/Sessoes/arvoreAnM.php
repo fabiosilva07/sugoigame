@@ -7,7 +7,7 @@
     tão procuradas Frutas do diabo.<br/> Você só pode coletar uma fruta a cada 7 dias.") ?>
 
     <h3>Árvore de Akuma no Mi</h3>
-    <?
+    <?php
     $query = "SELECT * FROM tb_jardim_laftel WHERE id='" . $usuario["id"] . "'";
     $result = $connection->run($query);
 
@@ -24,7 +24,7 @@
     if ($possivel) { ?>
                 <button href="link_Especiais/jardim_laftel.php" class="link_send btn btn-success">Colher uma Akuma no Mi
                 </button>
-    <? } else { ?>
-                <? echo transforma_tempo_min($tempo["tempo"] - atual_segundo()) ?> para colher uma fruta.
-    <? } ?>
+    <?php } else { ?>
+                <?php echo transforma_tempo_min($tempo["tempo"] - atual_segundo()) ?> para colher uma fruta.
+    <?php } ?>
 </div>

@@ -841,6 +841,15 @@ class ItemUsavel
         return "Você iniciou a Campanha de Enies Lobby!";
     }
 
+    public function iniciar_campanha_novo_mundo()
+    {
+        if (empty($this->userDetails->tripulacao["campanha_novo_mundo"])) {
+            $this->connection->run("UPDATE tb_usuarios SET campanha_novo_mundo = 1 WHERE id = ?",
+                "i", array($this->userDetails->tripulacao["id"]));
+        }
+        return "Você iniciou a Campanha do Novo Mundo!";
+    }
+
     public function acesso_impel_down()
     {
         if (! $this->userDetails->can_access_inpel_down()) {

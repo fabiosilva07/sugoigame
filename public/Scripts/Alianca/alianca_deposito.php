@@ -192,4 +192,3 @@ $connection->run($query) or die("Não foi possivel remover o item");
 echo ("@Item depositado");
 
 ?>
-

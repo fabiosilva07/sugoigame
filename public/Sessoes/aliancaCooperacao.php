@@ -45,7 +45,7 @@
                             Comprar
                         </button>
                     </p>
-                <? endif; ?>
+                <?php endif; ?>
             </div>
         <?php endforeach; ?>
     </div>

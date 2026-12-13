@@ -29,4 +29,3 @@ $connection->run($query) or die("Nao foi possivel assinar");
 
 echo ("Missão abortada");
 ?>
-

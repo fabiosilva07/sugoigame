@@ -1328,7 +1328,6 @@ function inicia_combate($alvo, $tipo, $chave = null)
         <?= nome_tipo_combate($combate["tipo"]); ?>
     </div>
 <?php } ?>
-
 <?php function render_battle_heading($combate = null, $tripulacoes = null, $id_blue = null)
 {
     global $userDetails, $personagens_combate, $personagens_combate_bot; ?>
@@ -1346,7 +1345,7 @@ function inicia_combate($alvo, $tipo, $chave = null)
                     <img
                         src="Imagens/Bandeiras/img.php?cod=<?= $userDetails->tripulacao["bandeira"] ?>&f=<?= $userDetails->tripulacao["faccao"] ?>">
                 </span>
-                <?php render_vontade($personagens_combate[0]["mp"]) ?>
+                <?php render_vontade($personagens_combate[0]["mp"] ?? 0) ?>
                 <span class="placar">
                     <?= count($personagens_combate) ?>
                 </span>
@@ -1367,7 +1366,7 @@ function inicia_combate($alvo, $tipo, $chave = null)
                     <img
                         src="Imagens/Bandeiras/img.php?cod=<?= $userDetails->tripulacao["bandeira"] ?>&f=<?= $userDetails->tripulacao["faccao"] ?>">
                 </span>
-                <?php render_vontade($personagens_combate[0]["mp"]) ?>
+                <?php render_vontade($personagens_combate[0]["mp"] ?? 0) ?>
                 <span class="placar text-info">
                     <?= count($personagens_combate) ?>
                 </span>
@@ -1375,7 +1374,7 @@ function inicia_combate($alvo, $tipo, $chave = null)
                 <span class="placar text-danger">
                     <?= count($personagens_combate_bot) ?>
                 </span>
-                <?php render_vontade($personagens_combate_bot[0]["mp"]) ?>
+                <?php render_vontade($personagens_combate_bot[0]["mp"] ?? 0) ?>
                 <span class="battle-player text-left">
                     <img
                         src="Imagens/Bandeiras/img.php?cod=<?= $userDetails->combate_bot["bandeira_inimiga"] ?>&f=<?= $userDetails->combate_bot["faccao_inimiga"] ?>">
@@ -1385,4 +1384,3 @@ function inicia_combate($alvo, $tipo, $chave = null)
         <?php endif; ?>
     </div>
 <?php } ?>
-

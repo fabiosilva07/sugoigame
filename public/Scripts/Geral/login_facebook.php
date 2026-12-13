@@ -5,8 +5,8 @@ if ($_SERVER['REQUEST_METHOD'] != 'GET' || !isset($_GET['code'])) {
     exit;
 }
 
-$appId          = '444646756906612';
-$appSecret      = '2b12e1f9b153386e6a0c7b18f09dca0d';
+$appId          = '';
+$appSecret      = '';
 
 // URL informada no campo "Site URL"
 $redirectUri    = urlencode('https://sugoigame.com.br/Scripts/Geral/login_facebook.php');
@@ -46,54 +46,7 @@ if (!$result->count()) {
 }
 $conta = $result->fetch_array();
 
-/*$allowed = [
-    'contato@fmedeiros.com.br',
-    'nelis@bct.ect.ufrn.br',
-    'lucasalexandresampaioferreira@hotmail.com',
-    'luizxxi@live.com',
-    'adrieloliveira-pessoal@hotmail.com',
-    'washingtonrodjf@gmail.com',
-    'ivan.i.n@hotmail.com',
-
-    'matheus1298@gmail.com',
-    'raphaelribeirocaetano@gmail.com',
-    'adrielfaria2020@hotmail.com',
-    'leu_wp@hotmail.com',
-    'murilo.original2012@hotmail.com',
-    'marcosnoberto10000@hotmail.com',
-    'oadailton69@gmail.com',
-    'biludadores72@hotmail.com',
-    'gabriekcarmo@gmail.com',
-    'vctorkauedog@hotmail.com',
-    'gui_lima.silva10@outlook.com',
-    'matheusluffy16@gmail.com',
-    'gustavo_ama-vc@hotmail.com',
-    'kakachivssaske@hotmail.com',
-    'iasmynbco@hotmail.com',
-    'victorkaue1998@hotmail.com',
-    'lucas199616@outlook.com',
-    'wendell_yellow@hotmail.com',
-    'bito-kun@hotmail.com',
-    'kaelkatatal24@hotmail.com',
-    'pele3885@hotmail.com',
-    'igorbarrosdesouza1@gmail.com',
-    'wwebrbr@outlook.com',
-    'rolim.psy2@gmail.com',
-    'guilherme1feel@gmail.com',
-    'leonardoa.maseo@gmail.com',
-    'arthurfinarde@gmail.com',
-    'atavares@my.com',
-    'gustavobh-27@hotmail.com',
-    'andersonandradeander@gmail.com',
-    'brendoeragon_2010@hotmail.com',
-    'guilherme.combr@hotmail.com',
-    'williansilva5015@gmail.com',
-    'wsil7@hotmail.com',
-    'jeanjoao8520@gmail.com',
-    'matheusluffy16@gmail.com',
-    'ivan.junior99@hotmail.com',
-    'tonygomezrs@gmail.com'
-];
+/* Lista de e-mails removida na versao local. */
 if (!in_array($user->email, $allowed))
 {
     header("Location: ../../?ses=home&msg=" . urlencode('Você não possui permissão!') . "&");

@@ -87,6 +87,36 @@ switch ($mar) {
 }
 
 $visivel = $mapa["desenho"] ? json_decode($mapa["desenho"], true) : [];
+
+// Ilhas ja visitadas pelo dono do mapa clareiam um raio ao redor,
+// igual ao desenho do cartografo, para a arte da ilha aparecer.
+$dono = $connection->run(
+    "SELECT itn.id AS id FROM tb_usuario_itens itn
+     INNER JOIN tb_item_mapa mapa ON itn.cod_item = mapa.cod_mapa
+     WHERE itn.cod_item = ? AND itn.tipo_item = 2 LIMIT 1",
+    "i", array($codmapa)
+)->fetch_array();
+if ($dono) {
+    $visitadas = $connection->run(
+        "SELECT m.x AS x, m.y AS y FROM tb_mapa m WHERE m.ilha IN (
+            SELECT imissao.ilha FROM tb_missoes_concluidas missaoc
+            INNER JOIN tb_ilha_missoes imissao ON missaoc.cod_missao = imissao.cod_missao
+            WHERE missaoc.id = ?
+            UNION
+            SELECT ilha_derrotado FROM tb_missoes_chefe_ilha WHERE tripulacao_id = ?
+        )",
+        "ii", array($dono["id"], $dono["id"])
+    )->fetch_all_array();
+    foreach ($visitadas as $ilha_visitada) {
+        for ($dx = -5; $dx <= 5; $dx++) {
+            for ($dy = -5; $dy <= 5; $dy++) {
+                if ($dx * $dx + $dy * $dy <= 25) {
+                    $visivel[$ilha_visitada["x"] + $dx][$ilha_visitada["y"] + $dy] = 1;
+                }
+            }
+        }
+    }
+}
 $proporcao = 1000 / 8000;
 
 $image = imagecreatetruecolor(1000, $mar > 4 ? 800 : 500);

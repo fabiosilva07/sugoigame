@@ -144,7 +144,7 @@ function render_recompensa($recompensa, $reagents, $equipamentos)
             <?= mascara_berries($recompensa["quant"]) ?>
         </div>
     <?php endif; ?>
-<? }
+<?php }
 
 function get_reagents_for_recompensa()
 {
@@ -214,4 +214,3 @@ function render_recompensas($recompensas, $progresso_recompensa, $acao, $alvo, $
         <?php endforeach; ?>
     </div>
 <?php } ?>
-

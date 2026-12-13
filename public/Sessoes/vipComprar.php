@@ -25,7 +25,7 @@
                 <li>Todas as tripulações de sua conta podem usufruir das Moedas de Ouro.</li>
                 <li>Estará colaborando com a manutenção e evolução do jogo</li>
             </ul>
-            <p>Utilizamos a Stripe como serviço de pagamentos, você poderá adquirir moedas com todos os
+            <p>Pagamentos com dinheiro real estão desativados neste pacote local. No jogo original, as moedas eram adquiridas com
                 <b>Cartões de Crédito</b>, <b>PIX</b> e
                 <b>Boleto Bancário</b>.
                 Ao fazer uma doação por <b>Boleto Bancário</b>, fique ciente que pode demorar <b>até 3 dias úteis</b>
@@ -122,4 +122,3 @@
         <?php } ?>
     </div>
     <?php //}                          ?>
-

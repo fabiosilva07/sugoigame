@@ -75,4 +75,3 @@ if ($tipo == 16 or $tipo == 17) {
 
 echo ("?Item comprado!");
 ?>
-

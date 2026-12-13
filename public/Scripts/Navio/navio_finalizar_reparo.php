@@ -32,7 +32,7 @@ if ($usuario["navio_hp"] < $usuario["navio_hp_max"] and $carpok and $usuario["na
         for ($x = 0; $x < sizeof($personagem); $x++) {
             if ($personagem[$x]["profissao"] == 4) {
                 if ($personagem[$x]["profissao_xp"] < $personagem[$x]["profissao_xp_max"]) {
-                    $xp = $personagem[$x]["profissao_xp"] + 1;
+                    $xp = min($personagem[$x]["profissao_xp_max"], $personagem[$x]["profissao_xp"] + ($hp - $usuario["navio_hp"]));
                     $query = "UPDATE tb_personagens SET profissao_xp='$xp' WHERE id='" . $usuario["id"] . "' AND cod='" . $personagem[$x]["cod"] . "'";
                     $connection->run($query) or die("Nao foi possivel evoluir o carpinteiro");
                 }
@@ -52,7 +52,7 @@ if ($usuario["navio_hp"] < $usuario["navio_hp_max"] and $carpok and $usuario["na
         for ($x = 0; $x < sizeof($personagem); $x++) {
             if ($personagem[$x]["profissao"] == 4) {
                 if ($personagem[$x]["profissao_xp"] < $personagem[$x]["profissao_xp_max"]) {
-                    $xp = $personagem[$x]["profissao_xp"] + $berries;
+                    $xp = min($personagem[$x]["profissao_xp_max"], $personagem[$x]["profissao_xp"] + ($hp - $usuario["navio_hp"]));
                     $query = "UPDATE tb_personagens SET profissao_xp='$xp' WHERE id='" . $usuario["id"] . "' AND cod='" . $personagem[$x]["cod"] . "'";
                     $connection->run($query) or die("Nao foi possivel evoluir o carpinteiro");
                 }
@@ -70,4 +70,3 @@ if ($usuario["navio_hp"] < $usuario["navio_hp_max"] and $carpok and $usuario["na
     echo ("#voce nao cumpre os requisitos necessários para concertar o navio.");
 }
 ?>
-

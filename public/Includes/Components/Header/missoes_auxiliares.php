@@ -16,6 +16,13 @@
                 <div>
                     <?php if ($progress_reward["xp"]) : ?>
                         <div>
+                            <span><?= mascara_numeros_grandes($progress_reward["xp"]); ?> XP</span>
+                        </div>
+                    <?php endif; ?>
+                    <?php if (! empty($progress_reward["dobroes"])) : ?>
+                        <div>
+                            <img height="15px" src="Imagens/Icones/Gold.png" />
+                            <span><?= mascara_numeros_grandes($progress_reward["dobroes"]); ?> dobrões</span>
                         </div>
                     <?php endif; ?>
                     <?php if ($progress_reward["berries"]) : ?>

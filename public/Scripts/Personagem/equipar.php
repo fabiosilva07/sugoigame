@@ -81,4 +81,3 @@ if ($equipado["cod_acessorio"] == "0") {
 	}
 }
 ?>
-

@@ -28,7 +28,9 @@ class mywrap_result {
           $this->bound_variables[$column->name] =& $this->results[$column->name];
         }
       }
-      call_user_func_array(array($this->statement, 'bind_result'), $this->bound_variables);
+      // Ajuste local PHP 8: chaves string viram argumentos nomeados e
+      // bind_result() rejeita. array_values mantém as referências.
+      call_user_func_array(array($this->statement, 'bind_result'), array_values($this->bound_variables));
       $meta->close();
     }
 }
@@ -85,6 +87,17 @@ class mywrap_result {
     if ($results) {
       $row = array();
       foreach($results as $key=>$value) {
+        // Ajuste local: colunas numericas (incl. ZEROFILL, que o mysqli
+        // devolve como string "000001") viram int/float nativos, para
+        // servirem de chave nos catalogos Data/*.yaml (chaves inteiras).
+        $col = isset($this->columns[$key]) ? $this->columns[$key] : null;
+        if ($col && is_string($value) && preg_match('/^-?\d+$/', $value)
+            && in_array($col->type, array(1, 2, 3, 8, 9, 13), true)) {
+          $value = (int) $value;
+        } elseif ($col && is_string($value) && is_numeric($value)
+            && in_array($col->type, array(4, 5), true)) {
+          $value = (float) $value;
+        }
         $row[$key] = $value;
       }
       return $row;

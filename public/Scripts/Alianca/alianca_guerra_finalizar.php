@@ -151,4 +151,3 @@ $connection->run($query) or die("nao foi possivel pegar a recompensas");
 
 echo ("Guerra finalizada!");
 ?>
-

@@ -54,4 +54,3 @@ if ((($usuario["navio_hp"] < $usuario["navio_hp_max"] and $innavio and $usuario[
 	echo ("#voce nao cumpre os requisitos necessários para concertar o navio.");
 }
 ?>
-

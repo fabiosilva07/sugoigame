@@ -1,4 +1,4 @@
-<?
+<?php
 $valida = "EquipeSugoiGame2012";
 require "../../Includes/conectdb.php";
 include "../../Includes/verifica_login.php";

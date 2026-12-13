@@ -56,4 +56,3 @@ $connection->run($query) or die("não foi possivel alterar o titulo");
 echo "Alcunha alterada";
 
 ?>
-
